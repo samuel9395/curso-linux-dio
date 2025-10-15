@@ -1,0 +1,740 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Curso linux</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="26b02fae-2930-8076-998e-f3d15d63c626" class="page mono"><header><h1 class="page-title">Curso linux</h1><p class="page-description"></p></header><div class="page-body"><p id="26b02fae-2930-80bc-bf7c-fd1a0880a4cd" class=""><em><mark class="highlight-yellow">“Quando usar um comando, podemos usar o “</mark></em><em><mark class="highlight-yellow"><strong>man</strong></mark></em><em><mark class="highlight-yellow">” antes para consultar todas as combinações de comandos e sua funcionalidades: man &lt;comando&gt;”</mark></em></p><h3 id="27302fae-2930-80ce-a219-cd3e6803367d" class="">Descarregar módulos KVM</h3><p id="27302fae-2930-80cc-8a98-cae2be560145" class=""><code><strong>sudo rmmod kvm_intel</strong></code><br/><code><strong>sudo rmmod kvm</strong></code></p><p id="28002fae-2930-808f-beb7-c0c3b80d6983" class=""><code><strong>sudo kvmexit-bpfcc ⇒</strong></code> comando para monitorar VM’s</p><h3 id="27302fae-2930-8001-86c5-d22e17e75aff" class="">Para evitar que carregue automaticamente na próxima inicialização</h3><p id="27302fae-2930-80d9-b98e-ccee84231539" class="">echo &quot;blacklist kvm&quot; | sudo tee /etc/modprobe.d/blacklist-kvm.conf<br/>echo &quot;blacklist kvm_intel&quot; | sudo tee -a /etc/modprobe.d/blacklist-kvm.conf</p><p id="28102fae-2930-805c-8692-db060372f420" class="">
+</p><p id="27e02fae-2930-8085-8c9d-f935a5d46e94" class=""><code><strong>bash -c  &quot;$(wget -qO- </strong></code><code><strong><a href="https://git.io/vQgMr">https://git.io/vQgMr</a></strong></code><code><strong>)&quot; ⇒</strong></code> comando para rodar o <code><strong>gogh</strong></code><strong>(só basta escolher e depois rodar esse comando)</strong> e mudar o tema do terminal.<br/></p><h3 id="28102fae-2930-80b9-985a-c58f5858e7b9" class="">Comando úteis</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="28102fae-2930-803f-8688-cb4633096b23" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all"># Mostrar consumo do diretório atual
+du -sh
+
+# Mostrar consumo de um diretório específico
+du -sh /caminho/do/diretorio
+
+# Mostrar consumo detalhado por subdiretório
+du -sh /caminho/do/diretorio/*
+
+df -h =&gt; comando para verificar as partições e seus consumos com detalhes
+
+lsblk =&gt; comando para ver os discos e partições</code></pre><h2 id="27e02fae-2930-80bf-becd-e81c2fef8e2f" class=""><strong>Configurar IP Fixo nas VMs</strong></h2><h3 id="27e02fae-2930-8004-a150-f55a700823c5" class=""><strong>Para a VM com IP 192.168.1.107 (que já configuramos):</strong></h3><p id="27e02fae-2930-80c3-a335-ebafac6088a4" class="">Na VM:</p><p id="27e02fae-2930-80ee-bed7-f962bda41c23" class=""><code>sudo nano /etc/netplan/01-netcfg.yaml</code></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="27e02fae-2930-8054-bbe7-fc15a3142671" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">network:
+	version: 2
+	renderer: networkd
+	ethernets:
+		enp0s3:
+			dhcp4: no
+			addresses: [192.168.1.107/24]
+			gateway4: 192.168.1.1
+			nameservers:
+				addresses: [8.8.8.8, 1.1.1.1]</code></pre><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="27e02fae-2930-800f-8351-db56c3a5d82a" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">sudo netplan apply
+ip addr show enp0s3</code></pre><h3 id="27e02fae-2930-8085-8d9e-d82e8a4c0fbb" class=""><strong>Configurar Nomes no Arquivo hosts</strong></h3><p id="27e02fae-2930-8019-849c-dc5b8358143a" class=""><strong>No seu computador físico (host):</strong></p><p id="26b02fae-2930-803b-8867-d3d605076d8f" class="">Uso inicial</p><p id="27e02fae-2930-8009-af98-ca4a1f17f274" class=""><code>#Abra o arquivo hosts#</code></p><p id="27e02fae-2930-8036-bd79-c46172e32a3b" class=""><code>sudo nano /etc/hosts</code></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="27e02fae-2930-8094-b4f9-f5fc8669d55e" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">192.168.1.107 vm-kubernetes
+192.168.1.103 vm-database
+192.168.1.105 vm-backup  # se ainda existir</code></pre><p id="27e02fae-2930-80af-ac75-e673d0e409c5" class=""><strong>Salve e feche o arquivo.</strong></p><p id="27e02fae-2930-8042-b0e7-c867e91e7729" class="">
+</p><p id="27e02fae-2930-80f4-8a4d-d23e0e471e52" class=""><code><strong>docker logs &lt;container&gt; &gt; /tmp/arquivo 2&gt;&amp;1 ⇒</strong></code> Comando para pegar a saída padrão e colocar num arquivo temporário, e <code>2&gt;&amp;1</code> pega saída de erros do log e também redireciona para o mesmo arquivo.   </p><p id="27e02fae-2930-80d9-ac1f-e4e9fac4e366" class="">less &lt;arquivo&gt; ⇒  <strong>visualiza o conteúdo de um arquivo de texto, permitindo rolar para cima e para baixo, fazer buscas e sair a qualquer momento sem precisar ler o arquivo inteiro de uma vez</strong></p><p id="27e02fae-2930-80a6-bb74-e09a05ca8bee" class="">
+</p><p id="26b02fae-2930-80cf-9077-fbbab9abfc08" class=""><strong>shutdown 0 ⇒ desliga a máquina</strong></p><p id="26b02fae-2930-8066-a95e-ea536a14c529" class=""><em><mark class="highlight-yellow">Dica: Ao invés de dar o comando para desligar(virtual box), e ao ligar acontecer o boot, posso simplesmente clicar no ‘x’ e salvar o estado da máquina  pulando o processo de boot.</mark></em></p><p id="26b02fae-2930-80cf-8531-d575a8f03424" class=""><strong>ls ⇒</strong> listar o conteúdo do diretório</p><p id="26b02fae-2930-8011-935a-ccef5d1aafca" class=""><strong>ls -l ⇒ </strong>exibe uma listagem detalhada de arquivos e diretórios no formato de lista longa, mostrando o tipo de arquivo, permissões, número de links físicos, proprietário, grupo, tamanho em bytes, e data e hora da última modificação de cada item. </p><figure id="26b02fae-2930-8004-bdae-d9b94698f60f" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image.png"><img style="width:551.9791870117188px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image.png"/></a></figure><p id="26b02fae-2930-80eb-a6bc-f3b43ccfb73e" class=""><strong>ip a ⇒</strong> mostra todos os ips da máquina</p><figure id="26b02fae-2930-80ef-8512-e62875e4d263" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%201.png"><img style="width:1104px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%201.png"/></a></figure><p id="26b02fae-2930-80bd-9eb7-e86c8bde0643" class=""><strong>Em “enp0s3” ⇒ inet 192.168.1.104(IP da máquina)</strong></p><p id="26b02fae-2930-8055-89d3-df3aee926f03" class=""><strong>sudo apt-get install openssh-server ⇒</strong> esse comando serve para instalar o OpenSSH Server num sistema Linux, como Ubuntu, permitindo que o computador seja acessado remotamente de forma segura através do protocolo SSH. </p><p id="26b02fae-2930-8069-9d75-ec39cdffdd64" class=""><strong>ssh usuario@ip ⇒</strong> para acessar a máquina via protocolo SSH, confirmo e digito a senha do usuário da máquina acessada. Logo estou “dentro” da máquina(<strong>samuel@servidor1:~$</strong>)</p><figure id="26b02fae-2930-80c6-9c95-f4a0887d4749" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%202.png"><img style="width:816px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%202.png"/></a></figure><p id="26b02fae-2930-8071-8625-c90d54dd265d" class=""><strong>exit ⇒ </strong>posso usar para sair do terminal, ou para sair do acesso via SSH que fiz.<strong> </strong></p><div id="26b02fae-2930-80c6-876e-cdc8b8b9675d" class="column-list"><div id="26b02fae-2930-80ee-9746-f2a9223528d6" style="width:93.75%" class="column"><figure id="26b02fae-2930-80b7-b121-cb6d51b02ea2" class="image"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%203.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%203.png"/></a></figure><p id="26b02fae-2930-80ae-8086-c53232d291c2" class=""><strong>clear ⇒ </strong>limpa o terminal</p><p id="26b02fae-2930-80f1-93db-fe39949ca431" class=""><strong>Ctrl+d ⇒ </strong>também pode ser usado para sair do terminal atual</p></div><div id="26b02fae-2930-802d-bd13-e346fc6b6882" style="width:6.25%" class="column"><p id="26b02fae-2930-804b-9337-d0dfeb286e0d" class="">
+</p><p id="26b02fae-2930-80be-8d8f-c0e8b22715ed" class="">
+</p><p id="26b02fae-2930-8039-9b0a-c96db9388df8" class="">
+</p></div></div><p id="26b02fae-2930-808b-a7ff-e64d2c487a33" class="">Criei um par de chaves ssh para a máquina da aws, e salvei essa chave em uma pasta na minha máquina. De dentro da pasta: <strong>samuel@nava-Latitude-3420:~/cursos/linux/chaves$ ⇒ </strong>dei o seguinte comando ⇒ ssh -i Ubuntu-AWS.pem <a href="mailto:ubuntu@18.218.131.80">ubuntu@18.218.131.80</a></p><p id="26b02fae-2930-80db-a850-f6a6136edfd2" class="">De cara o acesso foi negado, e também recebi a mensagem que dizia que a chave estava desprotegida.</p><figure id="26b02fae-2930-8007-aa07-d5eb147cf1fc" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%204.png"><img style="width:912px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%204.png"/></a></figure><p id="26b02fae-2930-8031-b277-d1f48ede22b2" class="">Executei o comando ⇒ <strong>sudo chmod 600 Ubuntu-AWS.pem</strong></p><figure id="26b02fae-2930-8078-8f08-d658d5899163" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%205.png"><img style="width:912px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%205.png"/></a></figure><ul id="26b02fae-2930-80e6-b4d6-d72b74be023b" class="bulleted-list"><li style="list-style-type:disc"><code><strong>sudo</strong></code><strong>:</strong>Executa o comando seguinte com privilégios administrativos, sendo necessário para alterar permissões de arquivos que não são seus.</li></ul><ul id="26b02fae-2930-800f-8f14-f178ed63003e" class="bulleted-list"><li style="list-style-type:disc"><code><strong>chmod</strong></code><strong>:</strong>É uma abreviação para &quot;change mode&quot; (alterar modo), utilizada para mudar as permissões de acesso a arquivos e diretórios no Linux.</li></ul><ul id="26b02fae-2930-8034-86a7-dc7c7afbe4ce" class="bulleted-list"><li style="list-style-type:disc"><code><strong>600</strong></code><strong>:</strong>É uma representação em formato octal das permissões do arquivo, dividida em três partes para o proprietário, o grupo e outros utilizadores.<ul id="26b02fae-2930-80af-9956-efe2196c4cfc" class="bulleted-list"><li style="list-style-type:circle"><strong>Primeiro dígito (6)</strong>: Representa o proprietário do arquivo.<ul id="26b02fae-2930-8011-9fe7-c77b1ca21ba6" class="bulleted-list"><li style="list-style-type:square"><strong>4 (leitura)</strong>: Permite ler o arquivo.</li></ul><ul id="26b02fae-2930-8056-8087-eed88405500d" class="bulleted-list"><li style="list-style-type:square"><strong>2 (escrita)</strong>: Permite escrever ou modificar o arquivo.</li></ul><ul id="26b02fae-2930-80d4-89d3-c899e4a9c54a" class="bulleted-list"><li style="list-style-type:square">A soma de 4 + 2 = 6 indica permissão de leitura e escrita para o proprietário.</li></ul></li></ul><ul id="26b02fae-2930-80fa-b3d9-f824c3d84d29" class="bulleted-list"><li style="list-style-type:circle"><strong>Segundo dígito (0)</strong>: Representa o grupo.<ul id="26b02fae-2930-8008-b8b7-d1a6646a8361" class="bulleted-list"><li style="list-style-type:square"><strong>0</strong>: Não confere nenhuma permissão (leitura, escrita ou execução) para membros do grupo.</li></ul></li></ul><ul id="26b02fae-2930-80f9-9731-c4b0b0a78b36" class="bulleted-list"><li style="list-style-type:circle"><strong>Terceiro dígito (0)</strong>: Representa &quot;outros&quot; (todos os outros utilizadores no sistema).<ul id="26b02fae-2930-80c9-9a3b-fb94469af681" class="bulleted-list"><li style="list-style-type:square"><strong>0</strong>: Não confere nenhuma permissão (leitura, escrita ou execução) para outros utilizadores.</li></ul></li></ul></li></ul><p id="26b02fae-2930-800f-9d2a-d795c85e64fd" class=""><strong>Conectado á maquina na cloud:</strong></p><figure id="26b02fae-2930-80b0-b151-d44008ccf890" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%206.png"><img style="width:336px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%206.png"/></a></figure><p id="26c02fae-2930-8045-a088-fe861a32de37" class="">
+</p><h3 id="26b02fae-2930-8081-93a1-ccffd8a10b10" class="">Apresentação do terminal</h3><p id="26c02fae-2930-80ac-ae58-ff2a86408ac6" class="">
+</p><p id="26c02fae-2930-800b-8026-c9b98db192ef" class=""><strong>Prompt de comando:</strong></p><p id="26c02fae-2930-80bf-9d51-c78928746e4a" class=""><strong>samuel@servidor1:~$ =&gt; </strong>|samuel = usuário logado|@ = local(edge) que estou logado|servidor1 = nome da máquina|~ = diretório onde estou no momento, no caso o &#x27;~&#x27; indica que estou na pasta do usuário|$ = indica que o usuário tem restrições</p><figure id="26c02fae-2930-800a-934e-c87b149006d9" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%207.png"><img style="width:240px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%207.png"/></a></figure><p id="26c02fae-2930-80d0-88c4-ce55c011e9d0" class=""><br/>Obs: <mark class="highlight-yellow"><strong>Se no lugar do &#x27;$&#x27; tivesse &#x27;#&#x27; indicaria que é um super usuário(root).<br/>Em todo comando devemos respeitar as letras maiúsculas e minúsculas.</strong></mark></p><p id="26c02fae-2930-8099-a8b2-cf06fa829062" class=""><br/><strong>Ctrl+l =&gt;</strong> limpa a tela</p><h3 id="26c02fae-2930-80a5-8efa-d4960355652a" class="">Navegando pelo sistema de arquivos</h3><p id="26c02fae-2930-806d-962b-dee25712c9ce" class="">
+</p><p id="26c02fae-2930-8020-9202-cb9ff3ad197d" class=""><strong>pwd =&gt;</strong> exibe onde estou <br/><mark class="highlight-yellow">samuel@servidor1:~$ pwd<br/>/home/samuel =&gt; </mark><div class="indented"><ul id="26c02fae-2930-8017-943e-f805c11291c8" class="bulleted-list"><li style="list-style-type:disc">o &#x27;home&#x27; é um diretório padrão do linux</li></ul><ul id="26c02fae-2930-80cf-8d7e-c0d891551d0b" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Por sua vez o diretório home está dentro do diretório raiz &#x27;/&#x27;</mark></li></ul></div></p><figure id="26c02fae-2930-8016-aef2-cccb80c55336" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%208.png"><img style="width:242.96876525878906px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%208.png"/></a></figure><p id="26c02fae-2930-80de-b96d-ebd2f40dc3f2" class=""><strong>/ =&gt;</strong> diretório raiz</p><figure id="26c02fae-2930-801f-afc2-cd9bd0392281" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%209.png"><img style="width:240px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%209.png"/></a></figure><p id="26c02fae-2930-801c-baf3-f041cdef7466" class=""><strong>cd =&gt;</strong> change directory<br/><strong>cd / =&gt;</strong> vou para o diretório raiz</p><p id="26c02fae-2930-8018-a1f6-e4660874d242" class=""><strong>ls =&gt;</strong> listar os arquivos</p><figure id="26c02fae-2930-8006-a616-ed7f4d8dcfc5" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2010.png"><img style="width:1008px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2010.png"/></a></figure><p id="26c02fae-2930-80e0-8059-c1506817146e" class=""><strong>cd .. =&gt;</strong> retorna ao diretório superior ao atual</p><figure id="26c02fae-2930-8067-9a22-c877c261d718" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2011.png"><img style="width:370.9375305175781px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2011.png"/></a></figure><p id="26c02fae-2930-80ef-b02d-d80b73dc3322" class=""><strong>cd ../diretório =&gt;</strong> volto ao diretório superior e entro em outro dentro do mesmo diretório</p><figure id="26c02fae-2930-80a2-9aae-f8b081319fc5" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2012.png"><img style="width:402.9340515136719px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2012.png"/></a></figure><p id="26c02fae-2930-8081-89d7-f55bf7792737" class=""><strong>cd diretório/diretório =&gt;</strong> vou ao diretório de acordo com a hierarquia</p><figure id="26c02fae-2930-8027-b472-cc5a3fdbbf98" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2013.png"><img style="width:345.9548645019531px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2013.png"/></a></figure><p id="26c02fae-2930-80ea-98d8-d3c0b24e4f46" class=""><strong>cd /diretório/ ⇒ pressiona o Tab 2x ⇒</strong> Vai mostrar o que tem dentro do diretório</p><ul id="26c02fae-2930-80f9-a2e3-e289cd7f19b7" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-yellow">Por acaso esqueci o que tem dentro do diretório:</mark></li></ul><figure id="26c02fae-2930-8007-ac41-ffb9bf959638" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2014.png"><img style="width:1008px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2014.png"/></a></figure><p id="26c02fae-2930-8054-aa7f-dfc4d41fce4d" class=""><strong>cd ../../../ ⇒</strong> volta a quantidade de diretórios necessários</p><figure id="26c02fae-2930-80ce-840d-c162aedff66f" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2015.png"><img style="width:513.9236450195312px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2015.png"/></a></figure><p id="26c02fae-2930-8012-9d0b-f43583f57949" class="">
+</p><h3 id="26c02fae-2930-8067-9d29-ed9845ce1832" class="">Filtrando a exibição de arquivos</h3><p id="26c02fae-2930-801e-b833-f730b51913cb" class=""><strong>ls | more ⇒</strong> e ir clicando em <strong>enter ⇒</strong> consigo ver os arquivos em coluna e ir passando</p><figure id="26c02fae-2930-8087-8512-c390deee1d5a" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2016.png"><img style="width:335.97222900390625px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2016.png"/></a></figure><p id="26c02fae-2930-8043-876a-d6eb4e48fe42" class=""><strong>|⇒ </strong>pipe</p><p id="26c02fae-2930-8029-9693-d8c0b4d1ea6b" class=""><mark class="highlight-yellow">Posso também indicar o nome do arquivo com</mark> <strong>ls</strong></p><figure id="26c02fae-2930-80f0-8262-f6d6347c1510" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2017.png"><img style="width:537.9166870117188px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2017.png"/></a></figure><p id="26c02fae-2930-8039-9c08-f1ec0a5af413" class=""><strong>ls letra* ⇒</strong> retorna todos os arquivos que contém a letra</p><figure id="26c02fae-2930-8038-8538-cdfc04ee3c0a" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2018.png"><img style="width:768px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2018.png"/></a></figure><p id="26c02fae-2930-80d6-981a-d319ba94376f" class="">Posso filtrar usando o ls ?(no lugar de qualquer letra), letra e *</p><p id="26c02fae-2930-8093-ba0c-eefb186b5508" class="">ex:</p><figure id="26c02fae-2930-802a-ad45-cb387756358c" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2019.png"><img style="width:864px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2019.png"/></a></figure><p id="26c02fae-2930-8057-a68a-f8ee0600379a" class=""><strong>cd ~ ⇒</strong> me direciona direto ao diretório do usuário</p><figure id="26c02fae-2930-807f-b787-dcc7271bc40e" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2020.png"><img style="width:248.95834350585938px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2020.png"/></a></figure><p id="26c02fae-2930-8011-bde3-e37155bcc7f2" class=""><strong>touch arquivo.txt ⇒</strong> crio arquivo</p><figure id="26c02fae-2930-8086-930b-f02c4ee6f6f4" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2021.png"><img style="width:397.91668701171875px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2021.png"/></a></figure><p id="26c02fae-2930-8091-9881-f44b23c7e07b" class=""><mark class="highlight-yellow">Posso listar arquivos usando o </mark>‘<code><strong>ls arquivo[1-3]*</strong></code><strong> ou </strong><code><strong>ls arquivo[1,3]*</strong></code><strong> ou </strong><code><strong>ls arquivo[^1-3]*</strong></code><strong> ou </strong><code><strong>ls arquivo[^1,3]*</strong></code>’</p><figure id="26c02fae-2930-80e6-8813-ed2f5bd434a0" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2022.png"><img style="width:406.9618225097656px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2022.png"/></a></figure><h3 id="26c02fae-2930-80ac-ae18-c6d733848fb8" class="">Localizando arquivos</h3><p id="26c02fae-2930-8095-80b3-ef31ea1ad119" class=""><strong>ls /sys ⇒</strong> esse diretório está dentro do diretório raiz, com esse comando posso listar os arquivos dentro do mesmo antes de acessá-lo.</p><figure id="26c02fae-2930-80e2-bb3d-c829df7e5c38" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2023.png"><img style="width:720px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2023.png"/></a></figure><p id="26c02fae-2930-808d-8853-d27c54c5e572" class="">find ⇒ buscar</p><p id="26c02fae-2930-80e9-8a1a-e1ffed00b3ff" class="">find -name ⇒ buscar o arquivo pelo nome, dentro do diretório atual. Porém passando um parâmetro…</p><figure id="26c02fae-2930-8032-afff-d4143fd684bb" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2024.png"><img style="width:402.9687805175781px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2024.png"/></a></figure><p id="26c02fae-2930-8067-91c8-cce0213b6241" class="">Obs: <mark class="highlight-yellow">Aqui o ‘./’ é porque o arquivo requerido está dentro de um diretório dentro do atual</mark></p><h3 id="26c02fae-2930-80e1-b72a-d6625ab4d026" class="">Criando diretórios</h3><p id="26c02fae-2930-8081-a0b4-ed9411505379" class=""><strong>mkdir ⇒</strong> criar diretórios</p><figure id="26c02fae-2930-8050-9541-f470927db479" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2025.png"><img style="width:1200px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2025.png"/></a></figure><p id="26c02fae-2930-80bd-b268-f6e4eb214252" class="">Obs: <mark class="highlight-yellow">Se eu estivesse no diretório raiz, poderia realizar o comando assim:</mark> <code>mkdir /Documentos</code><mark class="highlight-yellow">, porém não conseguiria criar com usuário comum, só com o super usuário(root).</mark></p><p id="26c02fae-2930-80fb-af2c-f90a617e2377" class=""><mark class="highlight-yellow">“Posso criar um diretório no destino direto do diretório raiz, porém obedecendo a hierarquia de pastas e subpastas…”</mark></p><figure id="26c02fae-2930-80b4-a618-facd8068c5a0" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2026.png"><img style="width:588.9236450195312px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2026.png"/></a></figure><p id="26c02fae-2930-80f7-9efa-d09d0bf5177e" class=""><strong>mkdir &#x27;Meus Documentos’ ⇒</strong> Com esse comando eu consigo criar um arquivo com espaço no título, dentro da ‘’.</p><p id="26c02fae-2930-8019-a4c7-da4f82fd1bce" class="">Ex: </p><figure id="26c02fae-2930-8025-bd4d-c923ffc6fa67" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2027.png"><img style="width:1200px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2027.png"/></a></figure><p id="26c02fae-2930-8077-8277-c5f3b3f0c2c1" class="">Obs: <mark class="highlight-yellow">Para acessar o arquivo com espaço em branco, posso usar o comando ‘</mark><code>cd ‘Meus Documentos’ ou cd Meus\ Documentos/</code><mark class="highlight-yellow">’ ou simplesmente cd letras iniciais do arquivo e clicar no Tab para preencher automaticamente.</mark></p><div id="26c02fae-2930-807c-96ab-c9650e85213e" class="column-list"><div id="26c02fae-2930-800e-9846-e6a398144e38" style="width:37.5%" class="column"><figure id="26c02fae-2930-807f-9415-d7a5a2c2a562" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2028.png"><img style="width:410.8680725097656px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2028.png"/></a></figure></div><div id="26c02fae-2930-8016-8b38-f2a1550d29ab" style="width:62.5%" class="column"><figure id="26c02fae-2930-8000-acce-d5206e74a7b8" class="image"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2029.png"><img style="width:410.97222900390625px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2029.png"/></a></figure></div></div><h3 id="26c02fae-2930-801b-8b0e-e2f8f714c733" class="">Excluindo arquivos e diretórios</h3><p id="26c02fae-2930-8052-96fc-fffda72b3963" class=""><strong>rmdir ⇒</strong> remover diretório</p><figure id="26c02fae-2930-8078-8d5d-c8965ae82c2f" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2030.png"><img style="width:1200px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2030.png"/></a></figure><p id="26c02fae-2930-808e-8bb9-ff6bd68c5dea" class="">Obs: <mark class="highlight-yellow">Com esse comando não consigo excluir diretórios que contém arquivos…</mark></p><figure id="26c02fae-2930-80ea-ad16-e760a0745c51" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2031.png"><img style="width:580.90283203125px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2031.png"/></a></figure><p id="26c02fae-2930-80e8-9a99-f97fd48062e8" class=""><strong>rm ⇒</strong> remove arquivos</p><figure id="26c02fae-2930-8017-8d8e-d54cb048e8c3" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2032.png"><img style="width:445.97222900390625px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2032.png"/></a></figure><p id="26c02fae-2930-80d7-bf5e-ee61c2d318bf" class="">Obs: <mark class="highlight-yellow">O comando rm seguido do nome da cadeia de arquivos a serem excluídos com * no final, exclui todos os arquivos com a mesma nomeclatura…</mark></p><figure id="26c02fae-2930-8032-8d71-d3d27d176563" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2033.png"><img style="width:1152px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2033.png"/></a></figure><p id="26c02fae-2930-8063-907c-f1dcc9fa4d2c" class="">Obs: <mark class="highlight-yellow">Para excluir o diretório, é preciso estar fora dele. </mark></p><p id="26c02fae-2930-8048-9eda-fdbe3c20526e" class=""><strong>rm -rf ⇒</strong> exclui (-r)recursivamente o que está dento do diretório, tudo que está dentro do diretório. O (f) Nesse caso é para forçar a exclusão.</p><figure id="26c02fae-2930-80dc-a244-f269dca492f2" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2034.png"><img style="width:518.9583740234375px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2034.png"/></a></figure><p id="26c02fae-2930-8059-af39-f2c75d4a8ec4" class="">rm -rfvi ⇒ remove(<code>rm</code>) recursivamente(<code>-r</code>) de maneira forçada(<code>-f</code>), com verbosidade(<code>-v</code>) e validação(<code>-i</code>)…</p><figure id="26c02fae-2930-80ce-bef8-f0008bdba328" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2035.png"><img style="width:564.9479370117188px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2035.png"/></a></figure><hr id="26c02fae-2930-80f3-b789-e03042d74f40"/><h3 id="26c02fae-2930-8031-bb0e-f49e5cc05b7d" class="">Obtendo ajuda</h3><p id="26c02fae-2930-8044-8608-ffbe458c07b2" class=""><strong>Ex: </strong></p><p id="26c02fae-2930-80e0-b655-eeee6f6879dd" class=""><strong>ls --help ⇒ </strong>me mostra todas as combinações que posso usar com o comando anterior.</p><figure id="26c02fae-2930-8078-a719-f9869f03c7c8" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2036.png"><img style="width:680.0000610351562px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2036.png"/></a></figure><figure id="26c02fae-2930-808c-b27d-f5cd05aa548f" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2037.png"><img style="width:557.8646240234375px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2037.png"/></a></figure><p id="26c02fae-2930-8097-b292-db08ab42baa4" class=""><strong>ls -l </strong>⇒</p><figure id="26c02fae-2930-808a-9688-d261c05e5921" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2038.png"><img style="width:685.9722290039062px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2038.png"/></a></figure><p id="26c02fae-2930-8069-a556-e7970d7f5a33" class="">Obs: <mark class="highlight-yellow">Sabemos diferenciar o arquivo do diretório pela descrição inicial da coluna.</mark></p><p id="26c02fae-2930-804f-95cb-fe0fa64d0095" class="">Diretório: começa com <code>d</code> </p><figure id="26c02fae-2930-8017-bf51-e642e589a804" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2039.png"><img style="width:533.87158203125px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2039.png"/></a></figure><p id="26c02fae-2930-80c2-8026-c4b4d92fcf11" class="">Arquivo: começa com <code>-</code></p><figure id="26c02fae-2930-800c-9ddb-d60f0be5453a" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2040.png"><img style="width:580.8507080078125px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2040.png"/></a></figure><p id="26c02fae-2930-8024-9d58-e8c445c97dbe" class="">Link ou arquivo específico: começa com <code>l</code></p><figure id="26c02fae-2930-80fd-b98c-d253f8c61547" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2041.png"><img style="width:684.7222290039062px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2041.png"/></a></figure><p id="26c02fae-2930-80f5-9d59-c9c97543b098" class=""><mark class="highlight-yellow">Observamos que depois da descrição inicial, temos um número. Se for </mark><code>1</code> <mark class="highlight-yellow">sempre será um arquivo, se for um diretório esse número pode variar indicando a quantidade de objetos dentro do mesmo.</mark></p><p id="26c02fae-2930-8026-b882-d355e67e2b80" class="">O arquivo <code>opt</code> indica que tem 2 objetos, mas ao dar o comando <code>ls</code> dentro do mesmo não visualizamos nada…</p><figure id="26c02fae-2930-80e5-a9cc-f0cd8577c42b" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2042.png"><img style="width:539.7743530273438px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2042.png"/></a></figure><figure id="26c02fae-2930-80dd-a522-d4006560b36b" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2043.png"><img style="width:282.91668701171875px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2043.png"/></a></figure><p id="26c02fae-2930-80e9-8cf3-c9b21509d55f" class="">Nesse caso podemos usar o comando <code>ls --help</code> para consultar ajuda.</p><div id="26c02fae-2930-801a-a63d-d55fa71bd1db" class="column-list"><div id="26c02fae-2930-802c-a3cf-eba73f48bc6b" style="width:31.25%" class="column"><figure id="26c02fae-2930-8076-b1d4-e2a5f631af74" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2044.png"><img style="width:333.9583435058594px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2044.png"/></a></figure></div><div id="26c02fae-2930-806f-9b84-de4d6e6df6e1" style="width:68.75%" class="column"><figure id="26c02fae-2930-80df-95a7-f0f9812c57a6" class="image"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2045.png"><img style="width:673.9236450195312px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2045.png"/></a></figure></div></div><p id="26c02fae-2930-8083-8720-e59ec8c9fcd0" class="">Nesse caso usaremos o <code>ls -a</code> para listar todos os arquivos dentro da pasta</p><figure id="26c02fae-2930-80af-bbd3-f34361ee0268" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2046.png"><img style="width:285.97222900390625px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2046.png"/></a></figure><p id="26c02fae-2930-80ac-b35a-e0f2252aac04" class="">Nesse caso são representação do diretório atual</p><hr id="26c02fae-2930-80ba-b793-e61ea869b1c6"/><p id="26c02fae-2930-80fa-a018-ef01ab7ef650" class="">Aqui vemos o dono(<code><strong>root</strong></code>) do arquivo/dir, o grupo(<code><strong>root</strong></code>) ao qual ele pertence, o tamanho(<code><strong>4100</strong></code>) dele em bytes, a data de criação/alteração e o diretório/grupo.</p><figure id="26c02fae-2930-804e-b647-cbde96358fb6" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2047.png"><img style="width:532.6909790039062px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2047.png"/></a></figure><p id="26c02fae-2930-80ab-a76c-f69a2d4d4001" class="">Posso usar o <code><strong>ls -lh</strong></code><strong> </strong>para deixar a informação em formato humano, conforme consultei com <code><strong>--help</strong></code></p><figure id="26c02fae-2930-80b6-ac40-c5c659d15b2f" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2048.png"><img style="width:470.9375305175781px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2048.png"/></a></figure><p id="26c02fae-2930-80d3-8d42-f66d64fadd9b" class="">Temos também o comando (<code>man</code>) seguido do comando que desejo ajuda…</p><figure id="26c02fae-2930-80e4-a166-d6c4a60c2215" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2049.png"><img style="width:267.91668701171875px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2049.png"/></a></figure><figure id="26c02fae-2930-80ac-bcc2-e0ff7af8c8aa" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2050.png"><img style="width:720px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2050.png"/></a></figure><h3 id="26c02fae-2930-8065-bb07-e07e88288e82" class="">Executando tarefas administradoras como root</h3><p id="27302fae-2930-8043-b7b5-e73023f8353f" class=""><strong>cat /etc/group ⇒ </strong>Visualizar os grupos do sistema</p><p id="27302fae-2930-8084-ab79-c5145946d2ef" class=""><strong>sudo cat /etc/sudoers;</strong><mark class="highlight-yellow"><strong> </strong></mark><mark class="highlight-yellow">Alternativa:</mark> <code>sudo visudo</code></p><ul id="27302fae-2930-8058-ae29-e7f722e27d07" class="bulleted-list"><li style="list-style-type:disc">Exibe o conteúdo do arquivo sudoers usando o comando <code>cat</code></li></ul><ul id="27302fae-2930-802e-8b74-e4c5ce23661e" class="bulleted-list"><li style="list-style-type:disc">Precisa de privilégios elevados (<code>sudo</code>) porque o arquivo <code>/etc/sudoers</code> é protegido e só pode ser lido pelo root</li></ul><h3 id="27302fae-2930-8032-bc78-e0dcf825c6d4" class=""><strong>Logando como usuário root</strong></h3><p id="27302fae-2930-8057-b33e-ea4cbb3d7448" class=""><strong>sudo passwd root ⇒</strong> Comando para atribuir uma senha a um usuário criado</p><figure id="27302fae-2930-80e0-a4e4-c538fa3a5e38" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2051.png"><img style="width:138.984375px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2051.png"/></a></figure><p id="27302fae-2930-80b4-9f03-dbda4fc98d60" class=""><strong>su ⇒</strong> para mudar para o usuário root</p><figure id="27302fae-2930-806c-85c0-fd03be6c3353" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2052.png"><img style="width:138.984375px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2052.png"/></a></figure><p id="27302fae-2930-8016-a3f4-d4470f8aeeba" class=""><strong>su usuario ⇒</strong> mudo para o usuário requerido sem a necessidade de senha</p><figure id="27302fae-2930-80cd-95d3-e22af62a1ebd" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2053.png"><img style="width:138.9375px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2053.png"/></a></figure><h3 id="27302fae-2930-8057-b904-c5f4fb26566b" class=""><strong>Liberando acesso remoto do usuário root</strong></h3><p id="27302fae-2930-80cb-87f1-c0e75d201230" class=""><strong>cat /etc/ssh/sshd_config ⇒</strong> exibe o conteúdo do arquivo de configuração do <strong>servidor SSH</strong> (sshd).</p><ul id="27302fae-2930-80de-9df5-dd91cc6b36d3" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-yellow"><strong>O que é este arquivo:</strong></mark><ul id="27302fae-2930-8006-aeee-da21850e919a" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-yellow">Arquivo de configuração do servidor SSH</mark></li></ul><ul id="27302fae-2930-800c-8482-c0ce9d5cdb86" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-yellow">Define como o serviço SSH opera no sistema</mark></li></ul><ul id="27302fae-2930-805b-a4b8-c28e1860b8eb" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-yellow">Controla autenticação, segurança, portas e opções de conexão</mark></li></ul></li></ul><p id="27302fae-2930-8086-ac0d-f716a909037c" class=""><strong>nano ⇒</strong> editor de texto</p><p id="27302fae-2930-8056-a9a6-d10553f2bc0f" class=""><strong>nano /etc/ssh/sshd_config ⇒</strong> esse comando abre o arquivo de configuração do servidor <code><strong>SSH</strong></code> para edição.</p><ul id="27302fae-2930-80aa-8920-ec019a1d6f4d" class="bulleted-list"><li style="list-style-type:disc">Para funcionar com eficácia, posso usar o comando <code><strong>sudo</strong></code> antes do <code><strong>nano</strong></code>, ou simplesmente mudar para o usuário <code><strong>root</strong></code>.</li></ul><p id="27302fae-2930-80f5-9c2b-e3a34c57a361" class=""><strong>systemctl status ssh.service ⇒ </strong>verifica o status do serviço <code><strong>SSH</strong></code>. Aqui está o que a saída pode significar e como interpretá-la:</p><figure id="27302fae-2930-8045-b987-c9261b1c5f65" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2054.png"><img style="width:1056px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2054.png"/></a></figure><p id="27302fae-2930-80a4-a6bb-d1fc44a80ec0" class=""><strong>systemctl restart ssh.service ⇒</strong> reinicia o serviço SSH no seu sistema</p><p id="27302fae-2930-8064-b9cd-d6d9f37c4d65" class=""><mark class="highlight-yellow"><strong>O que o comando faz:</strong></mark></p><ul id="27302fae-2930-8030-b69e-effb7256839c" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-yellow">Para e inicia novamente o serviço SSH</mark></li></ul><ul id="27302fae-2930-804b-a442-d3ab226a0a31" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-yellow">Aplica quaisquer alterações feitas no arquivo </mark><mark class="highlight-red"><code><strong>/etc/ssh/sshd_config</strong></code></mark></li></ul><ul id="27302fae-2930-8035-9323-d4c5cfb3ef0c" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-yellow">Mantém as conexões SSH existentes (normalmente)</mark></li></ul><figure id="27302fae-2930-809c-b48c-d05384fa3a4e" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2055.png"><img style="width:668.953125px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2055.png"/></a></figure><p id="27302fae-2930-8041-af38-e9d94b11f649" class="">Agora consigo fazer acesso remoto como root:</p><figure id="27302fae-2930-809b-8db3-e11b1f516d9e" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2056.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2056.png"/></a></figure><h3 id="27302fae-2930-805e-a92e-cf2f76da0174" class=""><strong>Trabalhando com arquivos de texto</strong></h3><p id="27302fae-2930-8023-a6f6-d557e65f729f" class=""><strong>vi ⇒</strong> editor de texto</p><figure id="27302fae-2930-80db-ac99-fac172fbaeab" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2057.png"><img style="width:293.9375px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2057.png"/></a></figure><p id="27302fae-2930-808a-9a0a-c2c54942040a" class=""><mark class="highlight-yellow">Ao usar o comando </mark><mark class="highlight-red"><strong>vi leia-me.txt</strong></mark><mark class="highlight-yellow">, se o arquivo existir o acessaremos normalmente. Caso contrário, o editor cria o arquivo…</mark></p><figure id="27302fae-2930-80b5-b402-f91666f40dd6" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2058.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2058.png"/></a></figure><p id="27302fae-2930-801c-a9ea-c047567794a7" class=""><mark class="highlight-yellow">Para entrar no modo de edição eu clico a tecla ‘i’</mark></p><p id="27302fae-2930-8076-8049-e2c77a8b7619" class=""><mark class="highlight-yellow">Esc eu saio do modo de inserção</mark></p><p id="27302fae-2930-806d-a65b-daeddb08493f" class=""><mark class="highlight-yellow">Para ir para o menu eu teclo :</mark></p><p id="27302fae-2930-8056-b413-c9243556d946" class=""><mark class="highlight-yellow">Para salvar w(write) e q(quit) para sair</mark></p><p id="27302fae-2930-809b-b7a8-ef9b8394e2ed" class=""><strong>nano leia-me.txt ⇒</strong> Editar o arquivo de texto</p><h3 id="27302fae-2930-8070-bb26-f356c91a9e11" class=""><strong>Histórico de comandos</strong></h3><p id="27302fae-2930-8015-8558-f8edf67991c4" class=""><strong>history ⇒</strong> comando para visualizar os últimos comandos utilizados…</p><figure id="27502fae-2930-8015-a8b9-c93a151478d5" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2059.png"><img style="width:144px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2059.png"/></a></figure><p id="27502fae-2930-8017-af6d-fb7c6cfb5803" class=""><strong>history 30 ⇒ </strong>comando que mostra os últimos 30 comandos utilizados…<strong> </strong></p><p id="27502fae-2930-801e-ab8e-f4c684b5e60d" class="">Obs: <mark class="highlight-yellow"><strong>Posso utilizar o ! + o número do comando utilizado que está no histórico, assim eu consigo executá-lo.</strong></mark></p><p id="27502fae-2930-80c0-b96a-f78ebe5aabab" class=""><strong>!?ls? ⇒ </strong>comando de pesquisa e execução do histórico de comandos</p><figure id="27502fae-2930-8019-82ea-eaabd5ca9b98" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2060.png"><img style="width:215px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2060.png"/></a></figure><p id="27502fae-2930-8092-8d0d-d68a3046d30c" class=""><strong>history | grep &quot;Planilhas” ⇒ </strong>comando que<strong> </strong>faz uma pesquisa no histórico de comandos por qualquer comando que contenha a palavra &quot;Planilhas&quot;.</p><figure id="27502fae-2930-8020-ae67-d3532630d7c3" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2061.png"><img style="width:336px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2061.png"/></a></figure><p id="27502fae-2930-80a3-a559-da1ae3c3ab0e" class=""><strong>export HISTTIMEFORMAT=&quot;%c” ⇒</strong> mostra mais detalhes quando usar o history</p><figure id="27502fae-2930-808d-8019-f916688a9472" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2062.png"><img style="width:336px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2062.png"/></a></figure><p id="27502fae-2930-80d9-b90f-fd909b24b714" class=""><strong>history -c ⇒</strong> apaga o histórico de comando</p><figure id="27502fae-2930-8055-a359-ce3350dc71b4" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2063.png"><img style="width:432px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2063.png"/></a></figure><p id="27502fae-2930-80f7-b7b8-e2580d49f63c" class=""><strong>set +o history ⇒</strong> usado para quando não quiser salvar comandos no histórico</p><p id="27502fae-2930-8091-9e41-d2c6a0eb5add" class=""><strong>set -o history ⇒</strong> comando para voltar a armazenar os comando utilizados</p><p id="27502fae-2930-8080-b962-f2de71b21035" class=""><strong>cat arquivo ⇒</strong> comando usado para exibir um conteúdo</p><p id="27502fae-2930-8023-b0ed-e4edea58aaea" class=""><strong>nano .bashrc ⇒</strong> consigo editar o arquivo e alterar a quantidade de comando que serão salvos no histórico.</p><figure id="27502fae-2930-80aa-b171-c83c077d924f" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2064.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2064.png"/></a></figure><p id="27502fae-2930-8051-a99f-f6c7dd3b7483" class=""><strong>cat .bash_history ⇒</strong> visualizo todos os comandos utilizados</p><figure id="27502fae-2930-80fd-9004-d0c9156c67c8" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2065.png"><img style="width:576px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2065.png"/></a></figure><h2 id="27502fae-2930-8081-96d2-d052c2323ac2" class=""><strong>Trabalhando com Usuários</strong></h2><h3 id="27502fae-2930-8099-b009-fbe6741a6a8a" class="">Criando e excluindo usuários</h3><p id="27502fae-2930-80f1-8980-c5a824ecec25" class=""><strong>useradd nome_do_usuario ⇒</strong> comando para criar usuários</p><p id="27502fae-2930-8090-ac78-e5327375671d" class=""><strong>userdel</strong> <strong>nome_do_usuario ⇒</strong> comando para excluir usuários, aqui posso também usar o -f antes do usuário para forçar a exclusão.</p><p id="27502fae-2930-80b4-9b8e-e543803945bb" class=""><strong>useradd lena -m -c &quot;usuários teste” ⇒</strong> comando para criar o usuário, a pasta home e adicionar uma descrição ou nome completo.</p><p id="27502fae-2930-8007-9d81-ee423725e513" class=""><strong>passwd</strong> <strong>nome_do_usuario ⇒ </strong>comando para criar a senha do usuário</p><p id="27502fae-2930-8035-bbbb-d107e971eaf0" class=""><mark class="highlight-default"><strong>chsh -s /bin/bash lena ⇒ </strong></mark>altera o <strong>shell de login padrão</strong> do usuário <strong>&quot;lena&quot;</strong> para o <strong>Bash</strong>.</p><h3 id="27502fae-2930-80e8-949c-f76454f66299" class="">Editando informações do usuário</h3><p id="27502fae-2930-8046-b2ed-e372bdfc7ac9" class=""><strong>useradd guest -c &quot;Convidado&quot; -m -e 22/09/2025 ⇒</strong>  cria um novo usuário chamado &quot;guest&quot; com propriedades específicas, mas contém um erro de sintaxe na opção <code>-e</code></p><p id="27502fae-2930-80d5-be29-d1bed0a9ed89" class=""><strong>usermod guest -s /bin/bash ⇒ </strong>altera o <strong>shell de login padrão</strong> do usuário &quot;guest&quot; para o <strong>Bash</strong>.</p><ul id="27602fae-2930-808f-bf2e-c8713b0e584f" class="bulleted-list"><li style="list-style-type:disc"><code><strong>usermod</strong></code> → &quot;user modify&quot; (comando para modificar usuários existentes)</li></ul><ul id="27602fae-2930-8063-8d1c-fa59868b2a86" class="bulleted-list"><li style="list-style-type:disc"><code><strong>guest</strong></code> → nome do usuário que será modificado</li></ul><ul id="27602fae-2930-80a8-8bac-cd4bf96035d2" class="bulleted-list"><li style="list-style-type:disc"><code><strong>s /bin/bash</strong></code> → define o novo shell de login</li></ul><p id="27502fae-2930-802b-b145-e35a22e7d1ca" class=""><strong>passwd guest -e ⇒</strong> expira imediatamente a senha do usuário &quot;guest&quot;, forçando-o a criar uma nova senha no próximo login.</p><p id="27502fae-2930-806e-b4c4-c8c7082d360b" class=""><strong>cat /etc/passwd ⇒ </strong>exibe o conteúdo do arquivo <strong>/etc/passwd</strong>, que contém <strong>informações essenciais sobre todos os usuários</strong> do sistema.</p><figure id="27602fae-2930-8001-9a1a-da48051d8307" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2066.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2066.png"/></a></figure><p id="27502fae-2930-805a-9ddb-db3d5d52d99b" class=""><code><strong>useradd convidade1 -c</strong></code> <code><strong>&quot;Convidado especial&quot; -s /bin/bash -m -p $(openssl passwd -6 123456)</strong></code></p><ul id="27502fae-2930-8033-96c8-f115355ebfd3" class="bulleted-list"><li style="list-style-type:disc">useradd convidade1 ⇒ Comando para adicionar um novo usuário</li></ul><ul id="27602fae-2930-801e-a1b9-d95b41beba5a" class="bulleted-list"><li style="list-style-type:disc">-c &quot;Convidado especial&quot; ⇒ Descrição </li></ul><ul id="27602fae-2930-800d-9715-d28824dbb9d2" class="bulleted-list"><li style="list-style-type:disc">-s /bin/bash ⇒ Define o Shell</li></ul><ul id="27602fae-2930-80fe-9d27-c9a3ba2b9864" class="bulleted-list"><li style="list-style-type:disc">-m ⇒ Cria diretório home </li></ul><ul id="27602fae-2930-803f-aa7d-fd7a0f432750" class="bulleted-list"><li style="list-style-type:disc">-p $(openssl passwd -6 123456):<ul id="27602fae-2930-801a-be97-d6eb3f5eaf68" class="bulleted-list"><li style="list-style-type:circle">O <code>openssl passwd</code> serve para <strong>gerar senhas criptografadas</strong>.</li></ul><ul id="27602fae-2930-80d6-91bc-ebbbc6f0c970" class="bulleted-list"><li style="list-style-type:circle">A opção <code>6</code> significa: use o algoritmo <strong>SHA-512</strong> (mais seguro que o antigo <code>crypt</code>).</li></ul><ul id="27602fae-2930-80e8-a466-ece1e93122a2" class="bulleted-list"><li style="list-style-type:circle">O <code>123456</code> é a senha em <strong>texto puro</strong> que você está transformando em hash.</li></ul></li></ul><h3 id="27602fae-2930-8024-8256-eb8e164d3602" class="">Shell Script - Criando usuários em lote</h3><p id="27502fae-2930-8043-9e91-ed9fb2b145d6" class=""><strong>nano criar_user.sh:</strong></p><ul id="27602fae-2930-8015-aadf-c042e380357e" class="bulleted-list"><li style="list-style-type:disc">ria os usuários <code>gust10</code>, <code>gust11</code>, <code>gust12</code> e <code>gust13</code> com:<ul id="27602fae-2930-80f4-af72-db6d1d1810a0" class="bulleted-list"><li style="list-style-type:circle">Comentário <code>&quot;usuário convidado&quot;</code>.</li></ul><ul id="27602fae-2930-8064-9f12-e1fc43574376" class="bulleted-list"><li style="list-style-type:circle">Shell padrão <code>/bin/bash</code>.</li></ul><ul id="27602fae-2930-802a-9bce-e7da13f3dc64" class="bulleted-list"><li style="list-style-type:circle">Diretório home criado (<code>m</code>).</li></ul><ul id="27602fae-2930-80f5-8fb4-f93c14c16ceb" class="bulleted-list"><li style="list-style-type:circle">Senha inicial <code>123456</code>, mas <strong>armazenada em hash SHA-512</strong> por causa do <code>openssl passwd -6</code>.</li></ul></li></ul><ul id="27602fae-2930-809b-a76b-c9d810d7006c" class="bulleted-list"><li style="list-style-type:disc">Logo após, roda <code>passwd &lt;usuário&gt; -e</code>, que <strong>expira a senha</strong> — ou seja, na primeira vez que o usuário logar, vai ser obrigado a trocar a senha.</li></ul><ul id="27602fae-2930-8066-a8f3-f3855930d65c" class="bulleted-list"><li style="list-style-type:disc">No final, imprime <code>&quot;Finalizado!!!&quot;</code>.</li></ul><figure id="27602fae-2930-800a-a3ce-fc7b4b9dcd86" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2067.png"><img style="width:624px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2067.png"/></a></figure><p id="27502fae-2930-807d-8898-c12f6b45efec" class=""><strong>chmod +x criar_user.sh ⇒</strong> dá permissão de <strong>execução</strong> para o script <code>criar_user.sh</code>.</p><p id="27502fae-2930-80c9-9338-d61a85525587" class=""><strong>./criar_user.sh ⇒</strong> esse comando vai executar o arquivo de criação dos usuários guest10 - guest13</p><figure id="27602fae-2930-808f-a506-d64e28c3acbe" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2068.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2068.png"/></a></figure><p id="27502fae-2930-8025-a05b-ce380841b121" class="">Ops! Digitei o nome dos usuários errado rsrs</p><h3 id="27502fae-2930-80ee-b6ac-f61cf01235f9" class="">Adicionando usuários a grupos</h3><p id="27502fae-2930-8031-8bae-e83e09c59a6d" class=""><strong>cat /etc/group ⇒ </strong>Mostra o conteúdo completo do arquivo <code>/etc/group</code>, que é onde o Linux mantém os <strong>grupos de usuários</strong> do sistema.</p><p id="27602fae-2930-80e5-ad85-d0e733d0b5c4" class=""><strong>usermod -G adm,sudo usuario ⇒</strong> comando para adicionar o usuário aos grupos sudo e adm, onde ele terá mais previlégios</p><h3 id="27902fae-2930-80ed-bbf4-f6a99f44a93b" class="">Criando novos grupos</h3><p id="27802fae-2930-8068-ad3f-e1f01645bfc9" class=""><strong>groupadd nome_grupo⇒</strong> comando para criar um grupo</p><figure id="27902fae-2930-803a-a970-ec6603859c6e" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2069.png"><img style="width:293.984375px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2069.png"/></a></figure><figure id="27902fae-2930-805e-ad7e-ff0bdb588ac2" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2070.png"><img style="width:198.95834350585938px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2070.png"/></a></figure><p id="27902fae-2930-809d-aeca-e7291fb5cb02" class=""><strong>groupdel GRP_TESTE ⇒</strong> comando para deletar o grupo GRP_TESTE</p><p id="27902fae-2930-800a-8063-d586d49c0076" class=""><strong>usermod -G GRP_VEN usuario ⇒</strong> remove o usuário de todos os grupos anteriores, e o adiciono no grupo declarado(<code><strong>GRP_VEN</strong></code>). Para manter o usuário no grupo, e adicioná-lo a um grupo novo, devo declarar o grupo atual e o grupo requerido ⇒ usermod <code><strong>-G adm,GRP_VEN mariana</strong></code></p><div id="27902fae-2930-808a-8cff-cce615fb426c" class="column-list"><div id="27902fae-2930-8047-b911-d7e3997616e4" style="width:31.25%" class="column"><figure id="27902fae-2930-809b-b822-c89919db59e9" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2071.png"><img style="width:336px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2071.png"/></a></figure></div><div id="27902fae-2930-80ba-959f-f5996cccb3e5" style="width:68.75%" class="column"><figure id="27902fae-2930-80a2-836b-c08b97623482" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2072.png"><img style="width:323.625px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2072.png"/></a></figure></div></div><p id="27902fae-2930-800e-8dd8-ec5d0517b2a8" class="">gpasswd -d mariana adm ⇒ comando para remover o usuário de um grupo.</p><figure id="27902fae-2930-8056-b562-df3e2cc774ba" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2073.png"><img style="width:516.9618530273438px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2073.png"/></a></figure><figure id="27902fae-2930-804a-bf50-da1bc719b521" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2074.png"><img style="width:212.9340362548828px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2074.png"/></a></figure><h3 id="27902fae-2930-80b2-8e98-d83eb8cb2258" class="">Conhecendo o sistema de permissões</h3><figure id="27902fae-2930-8066-9268-fdd344ef0d84" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2075.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2075.png"/></a></figure><p id="27902fae-2930-80e8-8207-ffa66fa06bc1" class=""><mark class="highlight-yellow">Como identificar os itens?</mark></p><figure id="27902fae-2930-80b2-8cac-f946dcac32a5" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2076.png"><img style="width:666.953125px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2076.png"/></a></figure><p id="27902fae-2930-804a-a2a3-eb2282440722" class="">Podemos observar que quando se trata de um diretório, tem a letra ‘<code>d</code>’ no inicio, quando é um arquivo tem um ‘<code>-</code>’.</p><p id="27902fae-2930-80e7-9b1b-f8a9f7823564" class=""><code><strong>drwxr-x--- 2 convidade1 convidade1 4096 set 22 00:43 convidade1</strong></code></p><p id="27902fae-2930-80e3-99d6-e8bb320f1963" class=""><strong>Tipo e permissões</strong> → <code>drwxr-x---</code></p><ul id="27902fae-2930-80a8-9f4e-ec748f7307bd" class="bulleted-list"><li style="list-style-type:disc"><strong>Primeiro caractere</strong>:<ul id="27902fae-2930-80a9-8579-cac1736bc176" class="bulleted-list"><li style="list-style-type:circle"><code>d</code> → diretório</li></ul><ul id="27902fae-2930-8057-9d6d-d2f16c2113ef" class="bulleted-list"><li style="list-style-type:circle"><code>-</code> → arquivo comum</li></ul><ul id="27902fae-2930-80ae-a270-c2d65f148953" class="bulleted-list"><li style="list-style-type:circle"><code>l</code> → link simbólico</li></ul></li></ul><ul id="27902fae-2930-80b5-870c-d7274a1ed530" class="bulleted-list"><li style="list-style-type:disc"><strong>Próximos 9 caracteres</strong> são divididos em blocos de 3:<ul id="27902fae-2930-8061-a037-e59ba1b10141" class="bulleted-list"><li style="list-style-type:circle"><code>r</code> → read (leitura)</li></ul><ul id="27902fae-2930-80de-add4-fbc7191f02e6" class="bulleted-list"><li style="list-style-type:circle"><code>w</code> → write (escrita)</li></ul><ul id="27902fae-2930-8054-ada3-fb0a77da8f52" class="bulleted-list"><li style="list-style-type:circle"><code>x</code> → execute (execução, ou entrar no diretório)</li></ul></li></ul><ul id="27902fae-2930-801f-9fc2-d731cc739556" class="bulleted-list"><li style="list-style-type:disc">Exemplo:<ul id="27902fae-2930-80df-8ffe-d9cba2396d27" class="bulleted-list"><li style="list-style-type:circle"><code>rwx</code> → dono pode ler, escrever e executar</li></ul><ul id="27902fae-2930-8002-9393-e8d8fe352a97" class="bulleted-list"><li style="list-style-type:circle"><code>r-x</code> → grupo pode ler e executar, mas <strong>não pode escrever</strong></li></ul><ul id="27902fae-2930-8005-9a2f-dcb07a00310e" class="bulleted-list"><li style="list-style-type:circle"><code>--</code> → outros não têm nenhuma permissão</li></ul></li></ul><ul id="27902fae-2930-801e-a1c7-d9c1c9c246b9" class="bulleted-list"><li style="list-style-type:disc">No caso acima:<ul id="27902fae-2930-8057-9a31-ee846e5ad1f7" class="bulleted-list"><li style="list-style-type:circle">Dono (<code>convidade1</code>) → <strong>rwx</strong></li></ul><ul id="27902fae-2930-8046-8b83-c72d8ce5d0e7" class="bulleted-list"><li style="list-style-type:circle">Grupo (<code>convidade1</code>) → <strong>r-x</strong></li></ul><ul id="27902fae-2930-80a8-bed1-d95014846d7a" class="bulleted-list"><li style="list-style-type:circle">Outros → <strong>sem permissão</strong></li></ul></li></ul><p id="27902fae-2930-8002-a5f5-df4542157804" class=""><strong>Outro exemplo da lista</strong></p><p id="27902fae-2930-80ca-8c9f-db50490c1c82" class=""><code><strong>-rw-r--r-- 1 root root 0 set 25 17:51 arquivo-root.txt</strong></code></p><ul id="27902fae-2930-8017-99cd-f5482bc30bb1" class="bulleted-list"><li style="list-style-type:disc"> → é um <strong>arquivo comum</strong></li></ul><ul id="27902fae-2930-80df-956d-cb15098a18ca" class="bulleted-list"><li style="list-style-type:disc"><code>rw-</code> → dono (<code>root</code>) pode <strong>ler e escrever</strong></li></ul><ul id="27902fae-2930-80ad-a35c-c8e9e3a91aac" class="bulleted-list"><li style="list-style-type:disc"><code>r--</code> → grupo (<code>root</code>) pode <strong>somente ler</strong></li></ul><ul id="27902fae-2930-804e-9cd3-f704b4c77b98" class="bulleted-list"><li style="list-style-type:disc"><code>r--</code> → outros podem <strong>somente ler</strong></li></ul><ul id="27902fae-2930-809c-a8c9-d86f275ca74f" class="bulleted-list"><li style="list-style-type:disc">Tamanho: <code>0 bytes</code></li></ul><ul id="27902fae-2930-8069-8dde-c44cf25d1d6c" class="bulleted-list"><li style="list-style-type:disc">Última modificação: <code>25/set 17:51</code></li></ul><ul id="27902fae-2930-805d-944b-effc994cbda9" class="bulleted-list"><li style="list-style-type:disc">Nome: <code>arquivo-root.txt</code></li></ul><p id="27902fae-2930-80b6-b59a-d467d9e07b4c" class=""><strong>chown jane:GRP_ADM /adm/ ⇒ </strong>comando para alterar o dono e/ou o grupo de um arquivo ou diretório.</p><p id="27902fae-2930-80c2-934a-e379595fa557" class="">Explicando o comando</p><ul id="27902fae-2930-80e7-b620-f38dc2d3efb4" class="bulleted-list"><li style="list-style-type:disc"><code><strong>jane</strong></code> → será a nova <strong>usuária dona</strong> da pasta <code>/adm/</code>.</li></ul><ul id="27902fae-2930-808c-a463-e6ea8c7f0633" class="bulleted-list"><li style="list-style-type:disc"><code><strong>GRP_ADM</strong></code> → será o novo <strong>grupo dono</strong> da pasta <code>/adm/</code>.</li></ul><ul id="27902fae-2930-8081-a977-c41fc5f30516" class="bulleted-list"><li style="list-style-type:disc"><code><strong>/adm/</strong></code> → é o diretório onde estamos aplicando a mudança.</li></ul><p id="27902fae-2930-80ab-a8b7-d1368e87cf6f" class="">➡️ Resultado: a pasta <code>/adm/</code> passa a pertencer à usuária <strong>jane</strong> e ao grupo <strong>GRP_ADM</strong>.</p><figure id="27902fae-2930-804e-9ca4-c8a4bfdf47e5" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2077.png"><img style="width:555.7118530273438px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2077.png"/></a></figure><h3 id="27902fae-2930-808d-be59-c0b90edbedfc" class=""><strong>Alterando as permissões de um diretório - arquivo</strong></h3><p id="27902fae-2930-8014-b9f3-fe2126aa71cb" class=""><code><strong>chmod 750 /adm/</strong></code></p><figure id="27902fae-2930-80ee-8e28-f0e5fb707861" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2078.png"><img style="width:560.607666015625px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2078.png"/></a></figure><ul id="27902fae-2930-80e3-9ad3-c6f11d93b4e3" class="bulleted-list"><li style="list-style-type:disc">O <code>chmod</code> altera as <strong>permissões de acesso</strong> de arquivos e diretórios.</li></ul><ul id="27902fae-2930-80bf-ba8c-f30f69068fd6" class="bulleted-list"><li style="list-style-type:disc"><code><strong>750</strong></code> é a forma <strong>octal</strong> das permissões:<ul id="27902fae-2930-8085-b9df-d8735e62f213" class="bulleted-list"><li style="list-style-type:circle">O <strong>primeiro dígito (7)</strong> → permissões do <strong>dono</strong>.</li></ul><ul id="27902fae-2930-80d2-8401-d436af907430" class="bulleted-list"><li style="list-style-type:circle">O <strong>segundo dígito (5)</strong> → permissões do <strong>grupo</strong>.</li></ul><ul id="27902fae-2930-80ed-a14b-c52fa2ce0499" class="bulleted-list"><li style="list-style-type:circle">O <strong>terceiro dígito (0)</strong> → permissões de <strong>outros</strong>.</li></ul></li></ul><ul id="27902fae-2930-80c3-a3a3-cf9374f181e2" class="bulleted-list"><li style="list-style-type:disc">Convertendo o <code>750</code><ul id="27902fae-2930-80fd-bcd6-e0643a554d1b" class="bulleted-list"><li style="list-style-type:circle"><strong>7 (rwx)</strong> → dono pode <strong>ler, escrever e executar</strong>.</li></ul><ul id="27902fae-2930-8041-a355-d6d286ce0b4d" class="bulleted-list"><li style="list-style-type:circle"><strong>5 (r-x)</strong> → grupo pode <strong>ler e executar</strong>, mas <strong>não escrever</strong>.</li></ul><ul id="27902fae-2930-808a-830c-fcf0e6b3a965" class="bulleted-list"><li style="list-style-type:circle"><strong>0 (---)</strong> → outros <strong>não têm permissão nenhuma</strong>.</li></ul></li></ul><figure id="27902fae-2930-80d5-a06c-eaadf5a8075d" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2079.png"><img style="width:240px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2079.png"/></a></figure><p id="27902fae-2930-8053-8700-cd5caf244028" class=""><code><strong>chmod 775 /ven/</strong></code><strong> ⇒ O dono do diretório e os usuários do grupo conseguem ler, gravar e executar. Usuários de outros grupos, somente ler e executar. </strong></p><figure id="27902fae-2930-80d3-9678-ccdde2ddda36" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2080.png"><img style="width:556.8056030273438px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2080.png"/></a></figure><p id="27902fae-2930-805a-a32b-ccc6a93f4683" class=""><code><strong>chmod 777 publica/ ⇒</strong></code> Todos os usuários tem permissão total ao diretório…</p><figure id="27902fae-2930-8075-b071-ff25e6c048c4" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2081.png"><img style="width:595.8507080078125px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2081.png"/></a></figure><p id="27902fae-2930-8045-a615-cbe8dc3cdb97" class="">chmod +x <a href="http://date.sh/">date.sh</a></p><figure id="27902fae-2930-803f-8b55-e05f8594afcf" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2082.png"><img style="width:215px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2082.png"/></a></figure><ul id="27902fae-2930-80f1-badb-d0db887e32a8" class="bulleted-list"><li style="list-style-type:disc"><code>chmod</code> → altera permissões.</li></ul><ul id="27902fae-2930-809e-a589-f06e36e06b68" class="bulleted-list"><li style="list-style-type:disc"><code>+x</code> → adiciona a permissão de <strong>execução</strong>.</li></ul><ul id="27902fae-2930-80d1-8919-d81e0ef7b72c" class="bulleted-list"><li style="list-style-type:disc"><code>date.sh</code> → é o arquivo de script que você quer tornar executável.</li></ul><figure id="27902fae-2930-8057-af5f-d64a888f255f" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2083.png"><img style="width:215px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2083.png"/></a></figure><h2 id="27902fae-2930-80c1-a5cb-f8399a91ecef" class="">Gerenciamento de pacotes</h2><h3 id="27d02fae-2930-8035-b32f-cfbff6111983" class="">Gerenciamento de pacotes (UBUNTU-DEBIAN)</h3><p id="27d02fae-2930-808d-bef7-ced17d3dbbd5" class=""><code>apt-get --help</code> </p><ul id="27d02fae-2930-8069-b883-fd5ba43349c3" class="bulleted-list"><li style="list-style-type:disc">update - Obter novas listas de pacotes</li></ul><ul id="27d02fae-2930-8063-bd1a-edab5c321136" class="bulleted-list"><li style="list-style-type:disc">upgrade - Executar uma actualização</li></ul><ul id="27d02fae-2930-8095-9bc3-f819d89af66f" class="bulleted-list"><li style="list-style-type:disc">install - Instalar novos pacotes (o pacote é libc6 e não libc6.deb)</li></ul><ul id="27d02fae-2930-80ea-8b4a-f7240e5b6892" class="bulleted-list"><li style="list-style-type:disc">reinstall - Reinstall packages (pkg is libc6 not libc6.deb)</li></ul><ul id="27d02fae-2930-8022-976a-e5a3b5ea0020" class="bulleted-list"><li style="list-style-type:disc">remove - Remover pacotes</li></ul><figure id="27d02fae-2930-8068-82f9-c369095372c0" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2084.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2084.png"/></a></figure><p id="27d02fae-2930-80cf-9f10-fe83d7eb856d" class=""><code>apt --help</code> </p><figure id="27d02fae-2930-8078-a0fa-c356e92e674e" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2085.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2085.png"/></a></figure><p id="27d02fae-2930-8065-8725-d3c2e9c923fe" class=""><code><strong>apt list ⇒</strong></code> vejo uma lista de coisas que não estão em minha máquina, mas que posso baixar.</p><p id="27d02fae-2930-80a7-8dd2-f02802ac85c0" class=""><code><strong>apt list --installed ⇒</strong></code> vejo uma lista de coisas que estão instaladas na minha máquina.</p><p id="27d02fae-2930-8035-8eb6-f9818707c9e9" class=""><code><strong>apt list --upgradeable ⇒</strong></code> vejo uma lista de coisas que posso atualizar </p><p id="27d02fae-2930-8029-9291-c4a2a0c45be4" class=""><code><strong>apt search &quot;termo de busca&quot; ⇒</strong></code> usado para <strong>procurar pacotes de software</strong> nos repositórios configurados no sistema.</p><figure id="27d02fae-2930-805b-a92f-e7b0c01a2fe6" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2086.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2086.png"/></a></figure><h3 id="27d02fae-2930-8054-8801-dbb6113c7f25" class="">Atualização do sistema operacional</h3><p id="27d02fae-2930-8043-9f30-d6ab3e7ecb5f" class="">Criei um snapshot do estado atual da máquina.</p><figure id="27d02fae-2930-8080-acda-c21c4f45e3ed" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2087.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2087.png"/></a></figure><p id="27d02fae-2930-8002-94ea-f0a91ce87094" class=""><code>apt update ⇒</code> verificar se há atualizações</p><p id="27d02fae-2930-80fe-a797-cd1bdb21e465" class=""><code>apt upgrade ⇒</code> aplicando a atualização</p><p id="27d02fae-2930-802c-b445-cce3c9af933c" class="">Obs: <mark class="highlight-yellow">Com a máquina desligada, posso restaurá-la para versão anterior…</mark></p><h2 id="27e02fae-2930-8083-a7bb-f4d6ce2f251c" class="">Gerenciamento de Discos</h2><h3 id="27d02fae-2930-8042-8bc1-c88dfa97c29d" class="">Discos, sistemas de arquivos e partições</h3><p id="28402fae-2930-809e-b98b-c892aff07c96" class="">Tipos de discos(Hard Drive):</p><ul id="28402fae-2930-8010-9a51-fa1db1f426cf" class="bulleted-list"><li style="list-style-type:disc"><strong>HDD (Hard Disk Drive) - Discos Rígidos Mecânicos</strong><ul id="28402fae-2930-80b4-9047-d26b827a4e8c" class="bulleted-list"><li style="list-style-type:circle"><strong>Funcionamento</strong>: Pratos magnéticos giratórios + cabeças de leitura/gravação</li></ul><ul id="28402fae-2930-8098-9faa-c2ecb84c546f" class="bulleted-list"><li style="list-style-type:circle"><strong>Vantagens</strong>: Custo mais baixo por GB, maior capacidade</li></ul><ul id="28402fae-2930-8088-be29-d95c760bb15f" class="bulleted-list"><li style="list-style-type:circle"><strong>Desvantagens</strong>: Velocidade menor, partes móveis, mais suscetível a danos físicos</li></ul><ul id="28402fae-2930-809d-a676-c5a2306f1695" class="bulleted-list"><li style="list-style-type:circle"><strong>Interfaces</strong>: SATA, SAS, IDE</li></ul><figure id="28402fae-2930-801f-9521-c0536140560c" class="image"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2088.png"><img style="width:192px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2088.png"/></a></figure></li></ul><ul id="28402fae-2930-80d9-8a0b-c9abbfab1a2c" class="bulleted-list"><li style="list-style-type:disc"><strong>SSD (Solid State Drive) - Discos de Estado Sólido</strong><ul id="28402fae-2930-809f-83d2-eeb4c7d9a2e1" class="bulleted-list"><li style="list-style-type:circle"><strong>Funcionamento</strong>: Memória flash (sem partes móveis)</li></ul><ul id="28402fae-2930-806a-80d2-e2502f7f2b0d" class="bulleted-list"><li style="list-style-type:circle"><strong>Vantagens</strong>: Alta velocidade, menor consumo, silencioso, mais resistente</li></ul><ul id="28402fae-2930-808a-9f72-ceb7d375302b" class="bulleted-list"><li style="list-style-type:circle"><strong>Desvantagens</strong>: Custo mais alto, vida útil limitada (ciclos de gravação)</li></ul><ul id="28402fae-2930-808a-b10b-ef7070242d2d" class="bulleted-list"><li style="list-style-type:circle"><strong>Interfaces</strong>: SATA, NVMe (M.2), PCIe</li></ul><ul id="28402fae-2930-80d6-abe1-efff0ea98b2c" class="bulleted-list"><li style="list-style-type:circle"></li></ul><figure id="28402fae-2930-803b-95be-d4f213768d8f" class="image"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2089.png"><img style="width:192px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2089.png"/></a></figure></li></ul><ul id="28402fae-2930-80fd-b9f5-e8462fa73192" class="bulleted-list"><li style="list-style-type:disc"><strong>SSHD (Hybrid Drive)</strong><ul id="28402fae-2930-80c0-8430-f6428e8c4eba" class="bulleted-list"><li style="list-style-type:circle">Combina HDD + pequeno cache SSD</li></ul><ul id="28402fae-2930-8017-aa26-c7126c6bcf69" class="bulleted-list"><li style="list-style-type:circle">Busca equilibrar custo e performance</li></ul><ul id="28402fae-2930-807a-9361-c989dd4c1a19" class="bulleted-list"><li style="list-style-type:circle"></li></ul><figure id="28402fae-2930-80ba-9335-d03d8e603c78" class="image"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2090.png"><img style="width:192px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2090.png"/></a></figure></li></ul><ul id="28402fae-2930-80e7-91c0-e3be25f5a825" class="bulleted-list"><li style="list-style-type:disc"><strong>NVMe (Non-Volatile Memory Express)</strong><ul id="28402fae-2930-804f-8b3b-d40b6d6c08d6" class="bulleted-list"><li style="list-style-type:circle">Protocolo específico para SSDs via PCIe</li></ul><ul id="28402fae-2930-807a-a0e3-f8607cce7f2f" class="bulleted-list"><li style="list-style-type:circle">Performance muito superior ao SATA</li></ul><figure id="28402fae-2930-8068-882c-c72a1fbf8936" class="image"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2091.png"><img style="width:192px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2091.png"/></a></figure></li></ul><p id="28402fae-2930-8010-bbba-f4571aee4641" class=""><strong>Sistemas de Arquivos</strong></p><p id="28402fae-2930-8034-bf14-f6f6657be4eb" class=""><mark class="highlight-gray_background"><strong>Sistema de arquivos é um padrão, uma forma como o sistema operacional usa para controlar como os dados são armazenados e recuperados.</strong></mark></p><ul id="28402fae-2930-807d-8c1b-d1d90aeeb977" class="bulleted-list"><li style="list-style-type:disc"><strong>Windows</strong><ul id="28402fae-2930-8037-a1a3-c4d1f7acb62c" class="bulleted-list"><li style="list-style-type:circle"><strong>NTFS</strong>: Padrão atual (journaling, permissões, compressão)</li></ul><ul id="28402fae-2930-8003-8a35-f452872be883" class="bulleted-list"><li style="list-style-type:circle"><strong>FAT32</strong>: Compatibilidade universal (limite de 4GB por arquivo)</li></ul><ul id="28402fae-2930-805f-9170-fccea0031bd6" class="bulleted-list"><li style="list-style-type:circle"><strong>exFAT</strong>: Otimizado para dispositivos flash</li></ul></li></ul><ul id="28402fae-2930-80ad-91a0-e148a6e8d254" class="bulleted-list"><li style="list-style-type:disc"><strong>Linux</strong><ul id="28402fae-2930-806a-aef7-e675b70fb20c" class="bulleted-list"><li style="list-style-type:circle"><strong>ext4</strong>: Padrão na maioria das distribuições</li></ul><ul id="28402fae-2930-808a-a16c-d371bef39bae" class="bulleted-list"><li style="list-style-type:circle"><strong>ext3</strong>: Versão anterior do ext4</li></ul><ul id="28402fae-2930-80c3-acb6-fc5762c7e9d7" class="bulleted-list"><li style="list-style-type:circle"><strong>XFS</strong>: Alta performance para grandes arquivos</li></ul><ul id="28402fae-2930-804a-b0aa-c741d6183497" class="bulleted-list"><li style="list-style-type:circle"><strong>Btrfs</strong>: Recursos avançados (snapshots, RAID)</li></ul><ul id="28402fae-2930-80ba-b675-d1812a368522" class="bulleted-list"><li style="list-style-type:circle"><strong>ZFS</strong>: Sistema de arquivos avançado com pooling</li></ul></li></ul><ul id="28402fae-2930-80da-99a0-ef08bb109ff0" class="bulleted-list"><li style="list-style-type:disc"><strong>macOS</strong><ul id="28402fae-2930-80d0-95ff-c9e63a69ec9a" class="bulleted-list"><li style="list-style-type:circle"><strong>APFS</strong>: Sistema moderno da Apple (SSDs)</li></ul><ul id="28402fae-2930-8069-8b66-e2a0b1a8d97b" class="bulleted-list"><li style="list-style-type:circle"><strong>HFS+</strong>: Sistema anterior</li></ul></li></ul><p id="28402fae-2930-8074-ad80-ce3b539fa6eb" class=""><strong>Partições</strong></p><p id="28402fae-2930-8027-9554-ed5efaaf9231" class=""><mark class="highlight-gray_background">De modo geral, o particionamento é a divisão de um disco em partes. Cada parte ou partição é independente da outra. Cada partição pode ter um sistema de arquivos diferente.</mark></p><ul id="28402fae-2930-8095-a52a-c332b5a80f63" class="bulleted-list"><li style="list-style-type:disc"><strong>Tipos de Partições</strong><ul id="28402fae-2930-80d4-aea0-f6529b91e7ed" class="bulleted-list"><li style="list-style-type:circle"><strong>Primária</strong>: Máximo 4 partições primárias por disco</li></ul><ul id="28402fae-2930-80b6-b352-f5ca281ae321" class="bulleted-list"><li style="list-style-type:circle"><strong>Estendida</strong>: Contêiner para partições lógicas</li></ul><ul id="28402fae-2930-8026-b90b-da1744b60003" class="bulleted-list"><li style="list-style-type:circle"><strong>Lógica</strong>: Partições dentro da partição estendida</li></ul></li></ul><ul id="28402fae-2930-8068-8739-eb53aff14e06" class="bulleted-list"><li style="list-style-type:disc"><strong>Esquemas de Partição Comuns</strong><ul id="28402fae-2930-8086-94a2-e5c900635ba3" class="bulleted-list"><li style="list-style-type:circle"><strong>MBR (Master Boot Record)</strong><ul id="28402fae-2930-80a6-89d5-c8faec8b647d" class="bulleted-list"><li style="list-style-type:square">Limite de 2TB por disco</li></ul><ul id="28402fae-2930-8014-b20d-e5cf262c3894" class="bulleted-list"><li style="list-style-type:square">Máximo 4 partições primárias</li></ul><ul id="28402fae-2930-80d1-acf0-ddc576aa7133" class="bulleted-list"><li style="list-style-type:square">Compatibilidade universal</li></ul></li></ul></li></ul><ul id="28402fae-2930-80e1-9e18-ee64282b0a43" class="bulleted-list"><li style="list-style-type:disc"><strong>GPT (GUID Partition Table)</strong><ul id="28402fae-2930-8083-9458-daa2a11f538f" class="bulleted-list"><li style="list-style-type:circle">Suporte a discos &gt; 2TB</li></ul><ul id="28402fae-2930-8033-a536-f11470114fb0" class="bulleted-list"><li style="list-style-type:circle">Até 128 partições primárias</li></ul><ul id="28402fae-2930-8097-ab8f-f56ee10548b5" class="bulleted-list"><li style="list-style-type:circle">Mais robusto e moderno</li></ul></li></ul><p id="28402fae-2930-80fb-8658-e2f79508361e" class="">Partições no Windows</p><p id="28402fae-2930-80c3-849b-f2bb84c49100" class=""><mark class="highlight-gray_background"><strong>No Windows cada partição é reconhecida como uma unidade nomeada como uma letra: C, D, E e etc..</strong></mark></p><figure id="28402fae-2930-807e-9c9b-c843fc41338a" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2092.png"><img style="width:288px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2092.png"/></a></figure><p id="28402fae-2930-80dd-831c-c20f844ffc02" class="">Partições no Linux</p><p id="28402fae-2930-8006-bdc2-dbccb39607f9" class=""><mark class="highlight-gray_background"><strong>No Linux cada disco recebe um nome iniciado por sd; sda, sdb, sdc… </strong></mark></p><p id="28402fae-2930-8074-b628-db3f242e74df" class=""><mark class="highlight-gray_background"><strong>Cada partição do disco é numerada: sda1, sda2, sda3, sdb1, sdb2…</strong></mark></p><figure id="28402fae-2930-801e-8905-cd4ce9b1e38a" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2093.png"><img style="width:288px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2093.png"/></a></figure><h3 id="28402fae-2930-80f2-aeb8-dba03268479b" class="">Adicionando um novo disco</h3><p id="28402fae-2930-803b-9eb9-c4afef9c11ae" class=""><code><strong>lsblk ⇒</strong></code> comando para listar discos e partições conectados ao sistema</p><figure id="28402fae-2930-8060-a07b-c7ce708fe4d2" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2094.png"><img style="width:480px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2094.png"/></a></figure><p id="28402fae-2930-8089-9be4-c8eddef42e6a" class=""><code>sda</code> ⇒ Disco</p><p id="28402fae-2930-807c-8507-d90089226ad0" class=""><code>|—sda1 </code>⇒ Partição</p><p id="28402fae-2930-8012-83c4-f1e53e7b0953" class=""><code>|—sda2</code> ⇒ Partição</p><p id="28402fae-2930-809b-b5a9-dc679bb6c5a2" class=""><code><strong>fdisk -l ⇒</strong></code> esse comando mostra informações <strong>detalhadas sobre todos os discos e partições</strong> do sistema, bem mais “baixo nível” que o <code>lsblk</code>.</p><figure id="28402fae-2930-8096-ae9c-c3bd94e2a12a" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2095.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2095.png"/></a></figure><p id="28402fae-2930-8053-a8cf-cd6a2bc83131" class=""><mark class="highlight-gray_background"><strong>No VirtualBox adicionei um novo disco rígido…</strong></mark></p><figure id="28402fae-2930-803b-a9b6-efba045b8a8c" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2096.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2096.png"/></a></figure><p id="28402fae-2930-8027-a4df-e9fbf8d871c7" class=""><mark class="highlight-gray_background"><strong>Disco adicionado!</strong></mark></p><figure id="28502fae-2930-8054-b04e-db999cc37644" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2097.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2097.png"/></a></figure><h3 id="28502fae-2930-807e-b847-ce8c8d0a5ddc" class="">Particionando e formatando discos via terminal</h3><p id="28502fae-2930-8030-8899-de7df9339f30" class=""><code><strong>fdisk /dev/sdb ⇒</strong></code> esse comando bre o <strong>modo interativo</strong> para o <strong>disco </strong><code><strong>/dev/sdb</strong></code><strong>, </strong>ou seja, ele dá acesso direto à <strong>tabela de partições</strong> desse disco.</p><figure id="28502fae-2930-809e-a64f-fa1da95bd074" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2098.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2098.png"/></a></figure><figure id="28502fae-2930-80ed-98f6-db7528cad633" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2099.png"><img style="width:288px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%2099.png"/></a></figure><figure id="28502fae-2930-8016-b08d-e5255979906a" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20100.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20100.png"/></a></figure><p id="28502fae-2930-80b4-a0af-faed11c255c8" class=""><mark class="highlight-gray_background">Próximo passo é formatar o disco…</mark></p><p id="28502fae-2930-8047-a01a-cdaddb2a8d50" class=""><code>sudo mkfs.ext4 /dev/sdb ⇒</code> criar um sistema de arquivos(<mark class="highlight-gray_background"><strong>Make File System</strong></mark>) no formato <strong>ext4</strong>, que é o sistema de arquivos padrão do Linux.</p><figure id="28502fae-2930-804f-9017-dadf237bd144" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20101.png"><img style="width:432px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20101.png"/></a></figure><h3 id="28502fae-2930-807f-a33b-d8cf24dc9283" class="">Montando e desmontando discos</h3><p id="28502fae-2930-80e0-9c4c-eb4e5fa63874" class="">Para esse disco eu preciso de um diretório destino, e geralmente o diretório utilizado para é o ‘<mark class="highlight-gray_background"><code><strong>mnt</strong></code></mark>’ </p><figure id="28502fae-2930-80bf-88dc-fdc78682ffea" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20102.png"><img style="width:432px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20102.png"/></a></figure><figure id="28502fae-2930-80f0-adde-ff4bcfe773a9" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20103.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20103.png"/></a></figure><p id="28502fae-2930-806c-8405-f493cf81e6b7" class=""><code><strong>mount /dev/sdb  /mnt/disco2/ ⇒</strong></code> comando para montar o disco/partição no diretório <code><strong>/mnt/disco2</strong></code></p><ul id="28502fae-2930-8087-8f5e-e25cf6c5ef52" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-gray_background"><strong>Sempre que montar um disco/partição, deve-se indicar o diretório destino.</strong></mark></li></ul><p id="28502fae-2930-80c7-811d-fc4a0e0c4fc5" class=""><code><strong>umount /dev/sdb ⇒</strong></code> comando para desmontar o disco/partição.</p><figure id="28502fae-2930-80ee-b127-dd312fefe5b2" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20104.png"><img style="width:432px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20104.png"/></a></figure><h3 id="28502fae-2930-8053-8bb9-f34c54988351" class="">Montando discos automaticamente</h3><p id="28502fae-2930-8067-a2b3-c5cd3b1fb255" class=""><mark class="highlight-gray_background"><strong>Para montar o o disco automaticamente, devo acessar o arquivo de configuração.</strong></mark></p><p id="28502fae-2930-808e-b2d0-d97f83d67a31" class=""><code><strong>nano /etc/fstab ⇒</strong></code><mark class="highlight-gray_background"><strong> acessando o arquivo de configuração fstab, onde mostra quais disco/partições estão montados…</strong></mark></p><p id="28502fae-2930-808c-9c7e-e37d6569416a" class=""><code><strong>/dev/sdb /mnt/disco2/ ext4 defaults 0 0 ⇒</strong></code> <mark class="highlight-gray_background"><strong>essa linha de configuração que deve ser adicionada no arquivo </strong></mark><mark class="highlight-gray_background"><code><strong>/etc/fstab</strong></code></mark></p><ul id="28502fae-2930-804e-9cae-eada317a48ef" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-gray_background">O arquivo </mark><mark class="highlight-gray_background"><code>/etc/fstab</code></mark><mark class="highlight-gray_background"> serve para </mark><mark class="highlight-gray_background"><strong>montar automaticamente os discos</strong></mark><mark class="highlight-gray_background"> no boot do sistema.</mark></li></ul><ul id="28502fae-2930-80b4-a3b6-e1715838611f" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-gray_background">Ou seja, ao ligar o computador, o Linux já monta o disco no diretório desejado sem precisar rodar o </mark><mark class="highlight-gray_background"><code>mount</code></mark><mark class="highlight-gray_background"> manualmente.</mark></li></ul><figure id="28502fae-2930-80b8-9f12-fa1dfa61befd" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20105.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20105.png"/></a></figure><p id="28502fae-2930-8009-9ec3-fca611bb357b" class=""><mark class="highlight-gray_background"><strong>Ao rodar o comando reboot, vemos que o disco/partição foi montado automaticamente.</strong></mark></p><figure id="28502fae-2930-8057-ac04-e0ddd7ade340" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20106.png"><img style="width:480px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20106.png"/></a></figure><h2 id="28502fae-2930-805a-8fd3-ecdfe342bf03" class="">Manipulação de Arquivos</h2><h3 id="28502fae-2930-80d6-a62a-fb59a395cfa3" class="">Copiando arquivos</h3><p id="28502fae-2930-8022-8eac-cffcfd0b7ea6" class=""><code><strong>cp /home/samuel/*.txt /mnt/disco2 ⇒</strong></code> comando para copiar todos(<code>*</code>) os arquivos que possuem &lt;<code>.txt</code>&gt; para o diretório <code><strong>/mnt/disco2</strong></code></p><p id="28502fae-2930-809a-add4-e866622fd135" class="">Aqui também poderia copiar um arquivo em específico: <code><strong>cp /home/usuario/arquivo1.txt &lt;diretorio-destino&gt;</strong></code></p><p id="28502fae-2930-805e-aea9-d790deeca714" class="">Ou se eu quisesse copiar tudo, poderia usar somente o (<code><strong>*</strong></code>)</p><p id="28502fae-2930-801c-90b9-eeaa0f466f47" class="">Obs: <mark class="highlight-gray_background"><strong>Ao copiar arquivos, deve-se tomar cuidado com arquivos que possuem o mesmo nome, pois ao rodar o comando, esse arquivo será sobreposto.</strong></mark></p><p id="28502fae-2930-80cd-9555-e204d42cece6" class=""><code><strong>scp world-hierarchy-pyramid-image.jpg root@vmlnxvm001:/disk2 ⇒</strong></code> <mark class="highlight-gray_background">comando para copiar arquivo do host físico, para a máquina virtual dentro do host.</mark></p><figure id="28502fae-2930-805e-a7d4-e1bfff78a2c7" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20107.png"><img style="width:960px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20107.png"/></a></figure><p id="28502fae-2930-80a0-9d18-ea972145b679" class=""><code><strong>cp /home/samuel/* /disk2/ -r -v ⇒</strong></code> comando para copiar todos os arquivos da pasta’<code>/home/samuel/*</code>’, </p><p id="28502fae-2930-804b-a944-cafd1ec532da" class="">de forma recursiva(<code>-r</code> - <mark class="highlight-gray_background">copia pastas e subpastas</mark>) e verbosa (<code>-v</code> - <mark class="highlight-gray_background">mostra o que está sendo copiado</mark>) para o diretório <code>/disk2/</code>.</p><figure id="28502fae-2930-8068-99dc-ea573b1aaa11" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20108.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20108.png"/></a></figure><h3 id="28502fae-2930-807e-b755-c07eba91a3da" class="">Renomeando e movendo arquivos</h3><p id="28502fae-2930-8021-a38a-fca6a7e7dc67" class=""><code><strong>mv /home/samuel/planilhas.xlsx /disk2/ ⇒</strong></code> comando para mover arquivo de um diretório para o outro.<mark class="highlight-gray_background"> Ao usar esse comando, se houver outro arquivo com o mesmo nome na pasta destino, ele irá sobrepor… Para anteceder e confirmar se realmente quer sobrepor o arquivo, seria interessante rodar o comando com o modo interativo </mark><mark class="highlight-gray_background"><code>-i</code></mark><mark class="highlight-gray_background">.</mark></p><p id="28502fae-2930-8050-9123-c843b315d46f" class=""><mark class="highlight-gray_background">Para mover arquivos e diretórios, não é possível utilizar o modo recursivo </mark><mark class="highlight-gray_background"><code>-r</code></mark><mark class="highlight-gray_background"> , principalmente se um determinado diretório não estiver vazio.</mark></p><figure id="28502fae-2930-80aa-9569-da58b8effb84" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20109.png"><img style="width:720px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20109.png"/></a></figure><p id="28502fae-2930-806a-8555-fb2c5329d189" class=""><code><strong>mv arquivo1.txt arquivo_1.txt ⇒</strong></code> comando para renomear um arquivo</p><figure id="28502fae-2930-80ba-8a03-da0b92f74745" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20110.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20110.png"/></a></figure><h3 id="28502fae-2930-8078-bd51-c28169a3973e" class="">Iniciando, visualizando e encerrando um processo</h3><p id="28502fae-2930-80a3-b392-fbcc821059eb" class=""><code><strong>ps ⇒</strong></code> esse comando mostra apenas os processos do seu usuário atual na sessão atual do terminal.</p><p id="28502fae-2930-80a1-8e8c-f64ba9c29e0b" class="block-color-gray_background"><code><strong>PID ⇒</strong></code><strong> número do processo…</strong></p><figure id="28502fae-2930-80c4-b345-dbf660377fb3" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20111.png"><img style="width:315.9895935058594px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20111.png"/></a></figure><p id="28502fae-2930-803a-a51b-c24e49830e23" class=""><code><strong>ps aux ⇒</strong></code> mostra o processo de todos usuários(<code>a</code>) e o nome de todos usuários e a hora que iniciou o processo(<code>u</code>). </p><p id="28502fae-2930-8040-90ad-eef91085f8bd" class="">E o (<code>x</code>) mostra os processos executados fora do console…</p><figure id="28502fae-2930-80e6-8b85-e3b04cd6bf66" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20112.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20112.png"/></a></figure><hr id="28502fae-2930-80bc-8e87-e96f20769130"/><p id="28502fae-2930-802f-ac9f-c65c5b9ab687" class=""><code><strong>kill ⇒</strong></code> Mata um processo pelo PID.</p><p id="28502fae-2930-8025-9509-ce5357a0fb51" class=""><code><strong>killall ⇒</strong></code> Mata todos os processos pelo nome.</p><p id="28502fae-2930-80c1-9338-c21cedee775d" class=""><code><strong>pkill ⇒</strong></code> Mata processos por padrão no nome (usando expressões regulares).</p><hr id="28502fae-2930-80ff-8af8-d921f697be13"/><p id="28502fae-2930-80a6-81a5-e95b866242d5" class=""><code><strong>w ⇒</strong></code> comando para exibir informações sobre os usuários atualmente logados no sistema e o que eles estão fazendo.</p><figure id="28b02fae-2930-8090-bc23-cc900ddf532e" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20113.png"><img style="width:768px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20113.png"/></a></figure><p id="28502fae-2930-80ab-83cf-d2e9730c55ee" class=""><code><strong>who -a ⇒</strong></code> comando para exibir informações detalhadas sobre os usuários atualmente logados no sistema, bem como outros eventos de inicialização e processos.</p><figure id="28502fae-2930-803e-b93e-e68e8d9bba0c" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20114.png"><img style="width:720px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20114.png"/></a></figure><hr id="28502fae-2930-8022-b0cc-d8938be7ff8c"/><h2 id="28502fae-2930-803a-8723-cfc4708fb766" class="">Servidor de Arquivos</h2><h3 id="28b02fae-2930-80f9-a510-fbafe4c173ff" class="">Introdução ao servidor de arquivos</h3><p id="28b02fae-2930-807b-941b-ea1aae85442b" class=""><mark class="highlight-gray_background">Um </mark><mark class="highlight-gray_background"><strong>servidor de arquivos</strong></mark><mark class="highlight-gray_background"> é um computador ou dispositivo de rede dedicado ao </mark><mark class="highlight-gray_background"><strong>armazenamento, organização e compartilhamento de arquivos</strong></mark><mark class="highlight-gray_background"> entre vários usuários dentro de uma rede local (LAN) ou pela internet. Ele atua como um </mark><mark class="highlight-gray_background"><strong>repositório central</strong></mark><mark class="highlight-gray_background">, permitindo que diferentes dispositivos — como computadores, notebooks e impressoras — acessem e compartilhem documentos, imagens, vídeos e outros tipos de dados de forma controlada e segura.</mark></p><h3 id="28b02fae-2930-80fd-ae5b-fce6147348d5" class="">Instalação do SAMBA e configuração inicial</h3><p id="28b02fae-2930-8012-9f1b-c882146bcece" class=""><mark class="highlight-gray_background">Não é aconselhável ter o servidor de arquivos no mesmo disco do sistema operacional…</mark></p><p id="28b02fae-2930-8054-9819-e843deb2e159" class="">Realizado a instalação do <mark class="highlight-gray_background"><strong>SAMBA</strong></mark>:</p><p id="28b02fae-2930-8048-a56c-dd8c48d89cb3" class=""><code><strong>apt search samba ⇒</strong></code> comando para procurar o app que será baixado.</p><p id="28b02fae-2930-80df-ab71-c5d3027308be" class=""><code><strong>apt install samba -y ⇒</strong></code> comando para baixar o samba no modo interativo.</p><p id="28b02fae-2930-804c-a437-cb41a6cc9f92" class=""><mark class="highlight-gray_background">Dentro do </mark><code>/disk2</code><mark class="highlight-gray_background"> foi criada um pasta(</mark><mark class="highlight-gray_background"><code>/publica</code></mark><mark class="highlight-gray_background">) de arquivos;</mark></p><figure id="28b02fae-2930-80c0-a943-d63dddc8b460" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20115.png"><img style="width:576px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20115.png"/></a></figure><p id="28b02fae-2930-803b-8bb6-fa80cc128b86" class="">Arquivos de configuração do samba: <code><strong>nano /etc/samba/smb.conf</strong></code><strong> </strong></p><figure id="28b02fae-2930-8023-9806-ec62abb009e9" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20116.png"><img style="width:480px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20116.png"/></a></figure><p id="28b02fae-2930-80a8-a1a8-c8d44522645c" class=""><mark class="highlight-gray_background">No final do arquivo, fizemos a seguinte configuração:</mark></p><figure id="28b02fae-2930-80c1-8588-fc7dfed5212e" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20117.png"><img style="width:768px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20117.png"/></a></figure><p id="28b02fae-2930-80ab-971c-f0541bcaa44e" class=""><code>path = /disk2/publica</code>:Caminho da pasta que será compartilhada</p><p id="28b02fae-2930-8085-b2be-d6770447fb8a" class=""><code>writeable = yes</code>:Permite que os usuários escrevam (criem/alterem arquivos)</p><p id="28b02fae-2930-80fc-a7d6-d1291b702def" class=""><code>guest = yes</code>:Permite acesso de convidados (sem senha)</p><p id="28b02fae-2930-80a3-9da0-ccceccd587ac" class=""><code>guest only = yes</code>:Somente usuários convidados podem acessar</p><p id="28b02fae-2930-80fd-93cd-ea433a4ca394" class=""><code><strong>force user = nobody</strong></code>: Esse comando faz com que <strong>todos os arquivos criados através do Samba</strong> (nesse compartilhamento específico) <strong>sejam gravados como se fossem do usuário </strong><code><strong>nobody</strong></code> no sistema Linux.</p><p id="28b02fae-2930-8015-9b77-c7f99554b49e" class=""><code><strong>force group = nogroup</strong></code>:Funciona da mesma forma, mas para <strong>grupos</strong>.O parâmetro faz com que todos os arquivos criados sejam atribuídos ao <strong>grupo </strong><code><strong>nogroup</strong></code>, que é o grupo padrão associado ao usuário <code>nobody</code>.</p><p id="28b02fae-2930-8090-9db4-cd29ed05d136" class=""><mark class="highlight-gray_background">💡 No linux, os arquivos que são executados em segundo plano são chamados de </mark><code>deamon</code><mark class="highlight-gray_background">…</mark></p><p id="28b02fae-2930-80ee-936f-dbd4ec08a470" class=""><code><strong>systemctl restart smbd ⇒</strong></code> comando para restartar o samba, e aplicar as alterações.</p><p id="28b02fae-2930-8073-883e-f3d2d64af6ed" class=""><code><strong>systemctl status smbd ⇒ </strong></code>comando para visualizar o status do samba.</p><figure id="28b02fae-2930-80a6-a674-ff02f7392d36" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20118.png"><img style="width:576px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20118.png"/></a></figure><p id="28b02fae-2930-80f8-ae88-c0775b5d3901" class=""><code><strong>systemctl enable smbd ⇒</strong></code> comando para <strong>habilitar o serviço do Samba (smbd)</strong> para que ele <strong>inicie automaticamente junto com o sistema</strong> (toda vez que o computador for ligado).</p><figure id="28b02fae-2930-80fe-ac54-e2011a0b97f6" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20119.png"><img style="width:672px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20119.png"/></a></figure><h3 id="28b02fae-2930-8049-b7dd-ee72351c889b" class="">Configuração de acesso via máquina cliente</h3><p id="28b02fae-2930-80a1-82c7-ff091e6c9bf1" class=""><mark class="highlight-gray_background">No linux, vamos em ‘Outros locais’ para conectar a vm na pasta </mark><mark class="highlight-gray_background"><code>/publica</code></mark><mark class="highlight-gray_background"> com o samba via IP.</mark></p><figure id="28b02fae-2930-80e8-bb45-cb859013a389" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20120.png"><img style="width:576px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20120.png"/></a></figure><figure id="28b02fae-2930-80cc-a9f0-e7d76c2eb2cb" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20121.png"><img style="width:576px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20121.png"/></a></figure><figure id="28b02fae-2930-8054-8499-e64151e328f6" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20122.png"><img style="width:576px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20122.png"/></a></figure><h2 id="28b02fae-2930-80ba-9e9e-c5a201732928" class="">Servidor Web</h2><h3 id="28b02fae-2930-8068-a473-eed173b00c52" class="">O que é um servidor WEB</h3><p id="28b02fae-2930-802f-9241-db2bcb0086c5" class="">Um <strong>servidor web</strong> é um <strong>software (e também o computador que o executa)</strong> responsável por <strong>armazenar, processar e entregar páginas da web</strong> aos usuários que as solicitam por meio de um navegador (como Chrome, Firefox, Edge, etc).</p><p id="28b02fae-2930-8045-9670-d9fd100f1e69" class=""><strong>Em termos simples:</strong></p><p id="28b02fae-2930-80d2-860f-f92d06d51926" class="">Quando você digita um endereço como <code>www.google.com</code> no navegador:<div class="indented"><ol type="1" id="28b02fae-2930-8053-bbb8-ff9e71d2b579" class="numbered-list" start="1"><li>O navegador envia uma <strong>requisição HTTP</strong> para o <strong>servidor web</strong> do Google.</li></ol><ol type="1" id="28b02fae-2930-8004-a609-c6de283af6d2" class="numbered-list" start="2"><li>O <strong>servidor web</strong> recebe o pedido, <strong>processa</strong> (às vezes consulta um banco de dados, executa scripts, etc.)</li></ol><ol type="1" id="28b02fae-2930-8016-a5a5-fe166076f22b" class="numbered-list" start="3"><li>E <strong>responde</strong> com uma <strong>página HTML</strong>, imagens, vídeos, ou outros arquivos.</li></ol></div></p><p id="28b02fae-2930-8055-903f-f411aee1c53f" class=""><strong>Principais funções de um servidor web</strong></p><ul id="28b02fae-2930-80da-8a2f-f536b7473a59" class="bulleted-list"><li style="list-style-type:disc"><strong>Hospedar sites e aplicações web</strong></li></ul><ul id="28b02fae-2930-8039-b4f9-d9762e873a53" class="bulleted-list"><li style="list-style-type:disc"><strong>Gerenciar requisições HTTP/HTTPS</strong></li></ul><ul id="28b02fae-2930-8069-b57b-daecfd29bb4b" class="bulleted-list"><li style="list-style-type:disc"><strong>Enviar arquivos estáticos</strong> (HTML, CSS, JS, imagens)</li></ul><ul id="28b02fae-2930-8010-821e-c1343d25a8bd" class="bulleted-list"><li style="list-style-type:disc"><strong>Executar scripts dinâmicos</strong> (como PHP, Python, Node.js, Java)</li></ul><ul id="28b02fae-2930-801a-8471-d474fd904878" class="bulleted-list"><li style="list-style-type:disc"><strong>Controlar acesso e segurança</strong> (autenticação, certificados SSL)</li></ul><ul id="28b02fae-2930-80a7-bfc2-eaf1c7f7e494" class="bulleted-list"><li style="list-style-type:disc"><strong>Fazer log de acessos e erros</strong></li></ul><h3 id="28b02fae-2930-8025-afb0-c98b73f52430" class="">Instalando o apache2</h3><p id="28b02fae-2930-80b2-9ffb-dc504afe94f2" class=""><code><strong>apt search apache ⇒</strong></code> comando para procurar o apache </p><p id="28b02fae-2930-80d7-9405-f6f19e731a10" class=""><code><strong>sudo apt install apache2 -y ⇒</strong></code> comando para instalar o apache2</p><p id="28b02fae-2930-80f5-9cb2-d2944246a512" class=""><code><strong>systemctl status apache2 ⇒</strong></code> comando para ver o status do apache</p><figure id="28b02fae-2930-80e7-ad57-e7104e29a56c" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20123.png"><img style="width:624px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20123.png"/></a></figure><p id="28b02fae-2930-8058-9131-cbb20f6be0e8" class=""><mark class="highlight-gray_background">Testando o servidor para ver se está ouvindo requisições através do IP </mark></p><figure id="28b02fae-2930-8025-ab9e-e4496c38ad6d" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20124.png"><img style="width:384px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20124.png"/></a></figure><p id="28b02fae-2930-80c6-993a-e2580864bc5d" class=""><mark class="highlight-gray_background">Ao editado o arquivo no endereço indicado(</mark><mark class="highlight-gray_background"><code><strong>/var/www/html/index.html</strong></code></mark><mark class="highlight-gray_background">) e inserido um novo conteúdo html para o servidor. Acessando através do IP…</mark></p><figure id="28b02fae-2930-804a-8f78-dbb18ec1e5ee" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20125.png"><img style="width:432px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20125.png"/></a></figure><p id="28b02fae-2930-80ac-b36b-d7b804376b78" class=""><mark class="highlight-gray_background">Poderia também fazer esse processo numa instância na cloud, e tornar a aplicação acessível de qualquer lugar do mundo… </mark></p><h2 id="28b02fae-2930-8059-b833-cc194d73b1ec" class="">Servidor de Banco de Dados </h2><h3 id="28b02fae-2930-807e-b52e-d68baf6001a4" class="">O que é um servidor de banco de dados</h3><p id="28b02fae-2930-80ea-86e0-f318fba260dd" class=""><mark class="highlight-gray_background">Um </mark><mark class="highlight-gray_background"><strong>servidor de banco de dados</strong></mark><mark class="highlight-gray_background"> é um sistema computacional dedicado que fornece serviços de armazenamento, recuperação, gerenciamento e processamento de dados para outros programas ou dispositivos (clientes).</mark></p><p id="28b02fae-2930-80c0-8250-eefe9dec9ba2" class=""><strong>Conceito fundamental</strong></p><p id="28b02fae-2930-8076-ac88-c180bb3733e5" class=""><mark class="highlight-gray_background">É um servidor especializado que executa um </mark><mark class="highlight-gray_background"><strong>Sistema Gerenciador de Banco de Dados (SGBD)</strong></mark><mark class="highlight-gray_background"> como:</mark></p><ul id="28b02fae-2930-8080-a442-dfb39ea2dd82" class="bulleted-list"><li style="list-style-type:disc"><strong>MySQL</strong>, <strong>PostgreSQL</strong>, <strong>Oracle Database</strong></li></ul><ul id="28b02fae-2930-8008-b51b-c1db168be561" class="bulleted-list"><li style="list-style-type:disc"><strong>Microsoft SQL Server</strong>, <strong>MongoDB</strong>, <strong>Redis</strong></li></ul><p id="28b02fae-2930-800c-a6f7-fdb2da0eefb5" class=""><strong>SGBD (Sistema Gerenciador)</strong></p><ul id="28b02fae-2930-80cd-b951-cd988a52f61b" class="bulleted-list"><li style="list-style-type:disc">Software que gerencia o banco de dados</li></ul><ul id="28b02fae-2930-80cc-9e8c-fcf3a0206269" class="bulleted-list"><li style="list-style-type:disc">Controla armazenamento, segurança, backup e recuperação</li></ul><p id="28b02fae-2930-80ff-a0e7-f3b5d8d597bb" class=""><strong>Banco de Dados</strong></p><ul id="28b02fae-2930-8088-a03e-ef5131bc0330" class="bulleted-list"><li style="list-style-type:disc">Conjunto organizado de dados estruturados</li></ul><ul id="28b02fae-2930-8067-93ed-c195e55712ec" class="bulleted-list"><li style="list-style-type:disc">Tabelas, índices, procedures, views</li></ul><p id="28b02fae-2930-803e-a55f-e47ef3b414f7" class=""><strong>Servidor Físico/Virtual</strong></p><ul id="28b02fae-2930-8089-b860-ebc536fb68e4" class="bulleted-list"><li style="list-style-type:disc">Hardware ou máquina virtual onde o SGBD é executado</li></ul><ul id="28b02fae-2930-80bf-ba80-e09de3b291a7" class="bulleted-list"><li style="list-style-type:disc">Recursos dedicados (CPU, memória, armazenamento)</li></ul><p id="28b02fae-2930-80d1-9ffd-f88f288580c3" class=""><strong>Como funciona</strong></p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="28b02fae-2930-80b7-b090-f187e9332036"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="28b02fae-2930-8058-8047-dc8b26cbef91" class="">Aplicação Cliente → Rede → Servidor BD → Processamento → Retorno de Dados</p></div></figure><h3 id="28b02fae-2930-803a-b4e7-f1b8a029ce58" class="">Instalando o MySQL</h3><p id="28b02fae-2930-807f-9aa7-f1cd14f24050" class="">Feito uma busca pela versão do MySQL server: <code><strong>apt search mysql</strong></code></p><p id="28b02fae-2930-80f1-b914-cd2be1264726" class=""><code><strong>apt install mysql-server-8.0 ⇒</strong></code> instalado!</p><p id="28b02fae-2930-80ed-9fb5-deb9b356fcfb" class=""><code><strong>mysql -u root -p ⇒</strong></code>comando usado para conectar ao servidor MySQL/MariaDB usando o usuário <strong>root</strong> com autenticação por senha.</p><figure id="28b02fae-2930-8027-b317-c131a796f05d" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20126.png"><img style="width:672px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20126.png"/></a></figure><p id="28b02fae-2930-8066-861b-f2d69370ef05" class=""><mark class="highlight-gray_background">Criado um banco de dados, uma tabela e dados inseridos…</mark></p><figure id="28b02fae-2930-8026-9a73-dd24788f7bd6" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20127.png"><img style="width:528px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20127.png"/></a></figure><h3 id="28c02fae-2930-806d-85d2-c41d42b9a213" class=""><strong>Infraestrutura como Código - Script de Provisionamento de um Servidor Web (Apache)</strong></h3><figure id="28c02fae-2930-805d-9c8c-ca1e8cffd7b1" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20128.png"><img style="width:672px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20128.png"/></a></figure><figure id="28c02fae-2930-80bb-83df-d50499b82618" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20129.png"><img style="width:672px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20129.png"/></a></figure><figure id="28c02fae-2930-8036-9715-e353b21e629d" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20130.png"><img style="width:672px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20130.png"/></a></figure><p id="28c02fae-2930-80af-a750-fb332fd1cf01" class="">Criada a pasta <code><strong>/scripts</strong></code> á partir do diretório raiz. Dentro do diretório <code><strong>/scripts</strong></code> criamos o arquivo de script com a extensão <code><strong>.sh</strong></code></p><p id="28c02fae-2930-80ef-935a-c21627eeba9d" class=""><code><strong>nano </strong></code><code><strong><a href="http://script-iac2.sh/">script-iac2.sh</a></strong></code><code><strong> ⇒</strong></code><strong> </strong>Criando o arquivo de script</p><figure id="28c02fae-2930-8066-901f-f237ec2fb436" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20131.png"><img style="width:672px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20131.png"/></a></figure><p id="28c02fae-2930-8046-93a7-ec7a49e75e33" class=""><mark class="highlight-gray_background"><strong>Depois de finalizar o script, eu posso criar um snapshot da vm para se caso alguma coisa der errado com o script…</strong></mark></p><p id="28c02fae-2930-80f2-aaff-c832d596eed2" class=""><mark class="highlight-gray_background"><strong>Script rodando com sucesso!</strong></mark></p><figure id="28c02fae-2930-8062-82bc-c21fc2493107" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20132.png"><img style="width:720px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20132.png"/></a></figure><p id="28c02fae-2930-8017-a812-c7825006e14e" class=""><mark class="highlight-gray_background">Criado um repositório para o script no github. Criamos uma chave ssh, para usarmos no ambiente local da vm.</mark></p><figure id="28c02fae-2930-801a-914b-d3230157e95c" class="image" style="text-align:left"><a href="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20133.png"><img style="width:624px" src="Curso%20linux%2026b02fae29308076998ef3d15d63c626/image%20133.png"/></a></figure><p id="28c02fae-2930-801e-ba92-e40e9d3a4832" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
